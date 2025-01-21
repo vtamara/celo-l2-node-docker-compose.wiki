@@ -1,4 +1,4 @@
-Se created the following directory strucuture:
+I created the following directory strucuture:
 
 ```
 .
