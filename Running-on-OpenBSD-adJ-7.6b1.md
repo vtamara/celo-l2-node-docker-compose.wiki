@@ -1,5 +1,5 @@
 
-# Notes of usage on Linux
+# 1. Notes of usage on Linux
 
 ```
 $ uname -a
@@ -32,6 +32,15 @@ By default in runs a "Snap sync node".
 
 It stopped due to low disk space (under 2G).
 
+Stopped with
+```
+docker compose down
+```
+
+Anyway log saved.
+
+# 2. Attempting to run on OpenBSD `op-geth` 
+
 
 I created the following directory strucuture:
 
@@ -40,6 +49,36 @@ I created the following directory strucuture:
 |-- celo-l2-node-docker-compose #clone of github.com:vtamara/celo-l2-node-docker-compose
 |-- celo-op-geth    # clone of github.com:vtamara/celo-op-geth
 `-- celo-optimism   # clone of github.com:celo-org/optimism.git
+```
+
+# Changes to mimi docker of op-geth
+
+docker-compose.yml includes:
+
+```
+  op-geth:
+    platform: linux/amd64
+    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-geth:celo-v2.0.0-rc1
+    restart: unless-stopped
+    stop_grace_period: 5m
+    entrypoint: /scripts/start-op-geth.sh
+    env_file:
+      - ./envs/${NETWORK_NAME}/op-geth.env
+      - .env
+    volumes:
+      - ./envs/${NETWORK_NAME}/config:/chainconfig
+      - ./scripts/:/scripts
+      - shared:/shared
+      - ${DATADIR_PATH}:/geth
+    ports:
+      - ${PORT__OP_GETH_HTTP:-9993}:8545
+      - ${PORT__OP_GETH_WS:-9994}:8546
+      - ${PORT__OP_GETH_P2P:-39393}:${PORT__OP_GETH_P2P:-39393}/udp
+      - ${PORT__OP_GETH_P2P:-39393}:${PORT__OP_GETH_P2P:-39393}/tcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+```
+
 ```
 # Compilation of celo-op-geth
 
