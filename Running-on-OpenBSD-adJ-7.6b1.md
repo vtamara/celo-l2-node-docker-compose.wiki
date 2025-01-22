@@ -79,7 +79,9 @@ docker-compose.yml includes:
       - "host.docker.internal:host-gateway"
 ```
 
-```
+cat alfajores.env envs/alfajores/op-geth.env > .env
+
+
 # Compilation of celo-op-geth
 
 # Compilation of op-node of celo-optimism
