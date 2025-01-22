@@ -79,8 +79,13 @@ docker-compose.yml includes:
       - "host.docker.internal:host-gateway"
 ```
 
-cat alfajores.env envs/alfajores/op-geth.env > .env
 
+cat alfajores.env envs/alfajores/op-geth.env > .env
+ln -s envs/alfajores/config chainconfig
+mkdir shared
+mkdir geth
+
+The script was modified to load the environment. Environment changed to use ./geth instead of /geth
 
 # Compilation of celo-op-geth
 
