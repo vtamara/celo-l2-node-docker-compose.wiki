@@ -16,7 +16,7 @@ $ node --version
 v20.17.0
 ```
 
-Using  <https://docs.celo.org/cel2/l2-operator-guide> we cloned <https://github.com/celo-org/celo-l2-node-docker-compose> and made few improvements that were merged: <https://github.com/celo-org/celo-l2-node-docker-compose/pull/24>.  In a first Linux where we tried it didn't present any progress.
+According to <https://docs.celo.org/cel2/l2-operator-guide> we cloned <https://github.com/celo-org/celo-l2-node-docker-compose> and made few improvements that were merged: <https://github.com/celo-org/celo-l2-node-docker-compose/pull/24>.  In a first Linux where we tried it didn't present any progress.
 
 From this second attemp we notice 8 docker containers running in parallel:
 * op-geth
@@ -28,29 +28,9 @@ From this second attemp we notice 8 docker containers running in parallel:
 * influxdb
 * historical-rpc-node
 
+By default in runs a "Snap sync node".
 
-
-Después se intentó con las instrucciones de https://docs.celo.org/network/node/run-alfajores que resultaron simples y directas.  Tras estas se ve progreso en sincronización porque https://celo-alfajores.blockscout.com/ muestra casi 36'000.000 de bloques y se ve:
-```
-$ docker ps
-...
-$ docker logs 651669648da3
-...
-INFO [01-14|18:39:42.519] Imported new chain segment               blocks=1254 txs=516 mgas=158.018 elapsed=8.005s      mgasps=19.738 number=1574 hash=bbc5c5..0075c9 age=4y6mo3w dirty=1.21MiB
-...
-INFO [01-14|18:47:25.664] Imported new chain segment               blocks=1271 txs=8   mgas=0.453   elapsed=8.000s      mgasps=0.057  number=73271 hash=dcf964..9b9706 age=4y6mo2w dirty=1.71MiB
-```
-
-por lo que se puede aproximar:
-
-```
-números por segundo = (73271-1574)/(47*60+25-(39*60+42)) = 154
-```
-
-Y el tiempo de completación en 64 horas o 3 días.
-
-
-
+It stopped due to low disk space (under 2G).
 
 
 I created the following directory strucuture:
