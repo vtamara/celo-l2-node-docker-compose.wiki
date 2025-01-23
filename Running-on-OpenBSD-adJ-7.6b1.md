@@ -38,6 +38,19 @@ docker compose down
 ```
 Anyway log saved.
 
+## 1.1 Running `op-node` alone
+
+```
+$ docker run --env GETH_NETWORK_ID=44787 us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-geth:celo-v2.0.0-rc1 
+WARN [01-23|13:46:40.580] Unknown config environment variable      envvar=GETH_NETWORK_ID
+...
+$ docker run --env GETH_NETWORKID=44787 us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-geth:celo-v2.0.0-rc1 
+INFO [01-23|13:48:39.374] Config environment variable found        envvar=GETH_NETWORKID               
+...
+INFO [01-23|13:55:49.648] Chain ID:  1 (mainnet)
+```
+
+GETH_NETWORKID is not enough.
 
 
 # 2. Attempting to run minimally on OpenBSD
@@ -154,6 +167,25 @@ INFO [01-23|06:00:42.335] Chain ID:  1 (mainnet)
 ```
 
 But `op-node` expects the chain-id 44787.
+
+We found that the .env file has GETH_NETWORK_ID=44787 but `op-geth` expects `GETH_NETWORKID` it could be a different branch, based on the image name of `docker-compose.yml` we tried `op-geth` with `git checkout celo-v2.0.0-rc1` but after compiling it also presents:
+
+```
+% ./build/bin/geth --help | grep NETWORK
+    --networkid value                   (default: 0)                       ($GETH_NETWORKID)
+```
+
+And running it again has same result. Even changing in `.env` `GETH_NETWORK_ID` for `GETH_NETWORKID` and even changing `scripts-adJ/start-op-geth.sh` to add `--networkid 44787` will produce:
+
+```
+Chain ID:  1 (Ethereum)
+```
+
+Checking the log in Linux it has:
+```
+Chain ID:  44787 (unkown)
+```
+
 
 ## 2.2 op-node
 
