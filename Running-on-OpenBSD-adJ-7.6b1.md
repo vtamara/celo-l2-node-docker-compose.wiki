@@ -51,9 +51,9 @@ I created the following directory strucuture:
 `-- celo-optimism   # clone of github.com:celo-org/optimism.git
 ```
 
-# Changes to mimi docker of op-geth
+# Changes to mimic docker of op-geth
 
-docker-compose.yml includes:
+`docker-compose.yml` includes:
 
 ```
   op-geth:
@@ -79,13 +79,19 @@ docker-compose.yml includes:
       - "host.docker.internal:host-gateway"
 ```
 
+We want to run from the directory `celo-l2-node-docker-composer`, from there we run:
 
+```
 cat alfajores.env envs/alfajores/op-geth.env > .env
 ln -s envs/alfajores/config chainconfig
 mkdir shared
 mkdir geth
+```
 
-The script was modified to load the environment. Environment changed to use ./geth instead of /geth
+The script `scripts-adJ/start-op-geth.sh` was modified to load the environment. Environment changed to use ./geth instead of /geth
+
+And run with
+./scripts-adJ/start-op-geth.sh
 
 # Compilation of celo-op-geth
 
