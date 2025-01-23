@@ -36,11 +36,12 @@ Stopped with
 ```
 docker compose down
 ```
-
 Anyway log saved.
 
-# 2. Attempting to run on OpenBSD `op-geth` 
+Reading https://docs.optimism.io/builders/node-operators/tutorials/mainnet I think it should be nough to run op-geth and then op-node with the correct parameters.
 
+
+# 2. Attempting to run on OpenBSD `op-geth` 
 
 I created the following directory strucuture:
 
