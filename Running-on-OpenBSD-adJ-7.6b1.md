@@ -143,6 +143,18 @@ Once running we were able to attach with and start diagnosing with:
 >
 ```
 
+However we noticed that in its logs it includes:
+
+```
+...
+WARN [01-23|06:00:42.100] Unknown config environment variable      envvar=GETH_NETWORK_ID
+...
+INFO [01-23|06:00:42.335] Chain ID:  1 (mainnet)
+..
+```
+
+But `op-node` expects the chain-id 44787.
+
 ## 2.2 op-node
 
 ### 2.2.1 Compilation
