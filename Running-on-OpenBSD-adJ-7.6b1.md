@@ -38,23 +38,36 @@ docker compose down
 ```
 Anyway log saved.
 
+
+
+# 2. Attempting to run minimally on OpenBSD
+
 Reading https://docs.optimism.io/builders/node-operators/tutorials/mainnet I think it should be nough to run op-geth and then op-node with the correct parameters.
 
-
-# 2. Attempting to run on OpenBSD `op-geth` 
-
-I created the following directory strucuture:
+I created the following directory strucuture with the idea of running from `celo-l2-node-docker-compose`:
 
 ```
 .
-|-- celo-l2-node-docker-compose #clone of github.com:vtamara/celo-l2-node-docker-compose
+|-- celo-l2-node-docker-compose #clone of github.com:vtamara/celo-l2-node-docker-compose modified
 |-- celo-op-geth    # clone of github.com:vtamara/celo-op-geth
 `-- celo-optimism   # clone of github.com:celo-org/optimism.git
 ```
 
-# Changes to mimic docker of op-geth
+## 2.1 op-geth
 
-`docker-compose.yml` includes:
+### 2.1.1 Compilation
+
+```
+cd celo-op-geth
+gmake
+```
+
+The binary will be at `build/bin/geth`
+
+
+### 2.1.2 Usage and first tests
+
+The `docker-compose.yml` of `celo-l2-node-docker-compose` includes:
 
 ```
   op-geth:
@@ -80,24 +93,91 @@ I created the following directory strucuture:
       - "host.docker.internal:host-gateway"
 ```
 
-We want to run from the directory `celo-l2-node-docker-composer`, from there we run:
+We emulated the volumes with the We want to run from the directory `celo-l2-node-docker-composer`, from there we run:
 
 ```
-cat alfajores.env envs/alfajores/op-geth.env > .env
 ln -s envs/alfajores/config chainconfig
 mkdir shared
 mkdir geth
 ```
 
-The script `scripts-adJ/start-op-geth.sh` was modified to load the environment. Environment changed to use ./geth instead of /geth
+And we emulated the environment with:
+
+```
+cat alfajores.env envs/alfajores/op-geth.env > .env
+```
+and changed `.env` to use ./geth instead of `/geth`
+
+The script `scripts-adJ/start-op-geth.sh` was modified to load the environment and use the directory structure.
 
 And run with
+
+```
 ./scripts-adJ/start-op-geth.sh
+```
 
-# Compilation of celo-op-geth
+Once running we were able to attach with and start diagnosing with:
+```
+../celo-op-geth/build/bin/geth attach geth/geth.ipc
 
-# Compilation of op-node of celo-optimism
+> eth.syncing                                       
+{                                                   
+  currentBlock: 0,                                  
+  healedBytecodeBytes: 0,                           
+  healedBytecodes: 0,                               
+  healedTrienodeBytes: 0,               
+  healedTrienodes: 0,                   
+  healingBytecode: 0,                               
+  healingTrienodes: 0,                              
+  highestBlock: 0,                                  
+  startingBlock: 0,                                 
+  syncedAccountBytes: 0,                
+  syncedAccounts: 0,                                
+  syncedBytecodeBytes: 0,                           
+  syncedBytecodes: 0,                               
+  syncedStorage: 0,       
+  syncedStorageBytes: 0,                
+  txIndexFinishedBlocks: 0,                         
+  txIndexRemainingBlocks: 1                         
+}                                                   
+>
+```
 
-# Running scripts 
+## 2.2 op-node
 
-In `celo-l2-node-docker-compose` we changed the script to use the binaries produced
+### 2.2.1 Compilation
+
+```
+cd ../celo-optimism/op-node
+gmake
+```
+
+It will produce the binary `bin/op-node`
+
+###  2.2.2 Usage and first tests
+
+`docker-composer.yml`  includes:
+
+```
+  op-node:                                                                                                                                                      
+    platform: linux/amd64                                                                                                                                       
+    image: us-west1-docker.pkg.dev/blockchaintestsglobaltestnet/dev-images/op-node:b41faa95a0eaa0550ddcf4742ca8abf7b940b901                                     
+    restart: unless-stopped                                                                                                                                     
+    stop_grace_period: 5m                                                                                                                                       
+    entrypoint: /scripts/start-op-node.sh                                                                                                                       
+    env_file:                                                                                                                                                   
+      - ./envs/${NETWORK_NAME}/op-node.env                                                                                                                      
+      - .env                                                                                                                                                    
+    volumes:                                                                                                                                                    
+      - ./envs/${NETWORK_NAME}/config:/chainconfig                                                                                                              
+      - ./scripts/:/scripts                                                                                                                                     
+      - shared:/shared                                                                                                                                          
+    ports:                                                                                                                                                      
+      - ${PORT__OP_NODE_P2P:-9003}:9003/udp                                                                                                                     
+      - ${PORT__OP_NODE_P2P:-9003}:9003/tcp                                                                                                                     
+      - ${PORT__OP_NODE_HTTP:-9545}:9545                                                                                                                        
+    extra_hosts:                                                                                                                                                
+      - "host.docker.internal:host-gateway"                                                                                                                     
+                                    
+```
+
