@@ -186,6 +186,8 @@ Checking the log in Linux it has:
 Chain ID:  44787 (unkown)
 ```
 
+We posted question: https://github.com/celo-org/op-geth/issues/319
+
 
 ## 2.2 op-node
 
