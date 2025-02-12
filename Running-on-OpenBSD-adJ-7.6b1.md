@@ -277,4 +277,4 @@ WARN [02-12|05:30:09.409] failed to dial address, but may connect later addr=htt
 ```
 
 
-We didn't see initially in the env files what was
+We didn't see initially in the env files how to change the host where op-geth runs, so initally added `127.0.0.1 op-geth` to `/etc/hosts` and saw them running.
