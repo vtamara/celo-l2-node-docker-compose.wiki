@@ -288,4 +288,14 @@ Modifying `scripts/start-op-geth.sh` and `scripts/start-op-node.sh`  and creatin
 ![image](https://github.com/user-attachments/assets/5e528e16-704d-4aaa-b813-ee98fb712423)
 
 
-however after some time `op-geth` stopped with `fatal error: out of memory`
+however after some time (less than 2 minutes) `op-geth` stopped with `fatal error: out of memory`
+
+The configuration where this happened was:
+
+* Processor: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+* RAM: 16GB bu available 8GB
+* Hard disk: 1T but available in the partition where I was testing 7G
+
+I will try in another machine with more resources.
+
+
