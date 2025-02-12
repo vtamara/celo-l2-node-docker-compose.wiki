@@ -12,11 +12,20 @@ Clone the branch `outside-docker` of the repository like this:
 
 ```
 git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-compose
+cd  celo-l2-node-docker-compose
 ```
 
 # 3. Prepare and run op-geth
 
+```
+./scripts/prepare-and-run-op-geth.sh
+```
+
 # 4. Prepare and run op-node
+
+```
+./scripts/prepare-and-run-op-geth.sh
+```
 
 
 # 5. Conclusions 
