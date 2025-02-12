@@ -190,6 +190,32 @@ We posted question: https://github.com/celo-org/op-geth/issues/319 and in discor
 
 But that was not enough, we explored in detail in a codespace of github and found that the way that Docker sets the environment must be replicated correctly and that is with `env` and passing the sequence of environment variables required (from the files `config/alfajores/op-geth.env` and `.env`).  I guess must be done this way because the script `scripts/start-op-geth.sh` uses `exec`.
 
+We proposed improvent for portability in <https://github.com/celo-org/celo-l2-node-docker-compose/pull/33> that was accepted and in the  branch <https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker> we modified slightly `scripts/start-op-geth.sh`
+and created the script `scripts/prepare-and-run-op-geth.sh` that works on OpenBSD and Linux.
+
+After that it runs in the correct chain id, and its log includes:
+
+```
+...
+ERROR[02-12|05:34:30.380] Error trying to get fee currency context in txpool. cause="failed to get registered tokens: no contract code at given address"
+...
+INFO [02-12|05:34:30.431] New local node record                    seq=1,739,287,358,960 id=8f6c60be979a730c ip=127.0.0.1 udp=30303 tcp=30303
+...
+INFO [02-12|05:34:30.435] HTTP server started                      endpoint=0.0.0.0:8545 auth=false prefix= cors=* vhosts=*
+INFO [02-12|05:34:30.435] WebSocket enabled                        url=ws://0.0.0.0:8546
+INFO [02-12|05:34:30.435] WebSocket enabled                        url=ws://0.0.0.0:8551
+INFO [02-12|05:34:30.435] HTTP server started                      endpoint=0.0.0.0:8551 auth=true  prefix= cors=localhost vhosts=*
+```
+
+```
+% fstat | grep geth | grep internet | grep -v "[>]"      
+vtamara  geth       41344   55* internet stream tcp 0x0 *:30303
+vtamara  geth       41344   57* internet dgram udp *:30303
+vtamara  geth       41344   66* internet stream tcp 0x0 *:8545
+vtamara  geth       41344   67* internet stream tcp 0x0 *:8546
+vtamara  geth       41344   68* internet stream tcp 0x0 *:8551
+```
+
 
 ## 2.2 op-node
 
@@ -229,3 +255,10 @@ It will produce the binary `bin/op-node`
                                     
 ```
 
+We followed what we did to run `op-get.sh` and it started, however it trys a connection that canot resolve:
+```
+WARN [02-12|05:30:09.409] failed to dial address, but may connect later addr=http://op-geth:8551
+```
+
+
+We didn't see initially in the env files what was
