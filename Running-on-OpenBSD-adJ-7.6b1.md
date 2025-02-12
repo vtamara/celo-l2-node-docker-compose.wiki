@@ -278,3 +278,14 @@ WARN [02-12|05:30:09.409] failed to dial address, but may connect later addr=htt
 
 
 We didn't see initially in the env files how to change the host where op-geth runs, so initally added `127.0.0.1 op-geth` to `/etc/hosts` and saw them running.
+
+
+
+## 2.3 `op-geth` and `op-node` togheter
+
+Modifying `scripts/start-op-geth.sh` and `scripts/start-op-node.sh`  and creating the scripts `scripts/prepare-and-run-op-geth.sh`  and `scripts/prepare-and-run-op-node.sh` as described in this comparision <https://github.com/celo-org/celo-l2-node-docker-compose/compare/main...vtamara:celo-l2-node-docker-compose:outside-docker?expand=1#files_bucket> and adding `127.0.0.1 op-geth` to `/etc/resolv.conf`  allowed me to run both as the following screenshot shows:
+
+![image](https://github.com/user-attachments/assets/5e528e16-704d-4aaa-b813-ee98fb712423)
+
+
+however after some time `op-geth` stopped with `fatal error: out of memory`
