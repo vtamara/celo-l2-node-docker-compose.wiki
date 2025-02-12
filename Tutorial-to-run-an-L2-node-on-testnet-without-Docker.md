@@ -8,6 +8,11 @@ In this tutorial I explain how to run it without Docker, procedure that can be u
 
 # 2. Requirements and initial configuration
 
+Clone the branch `outside-docker` of the repository like this:
+
+```
+git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-compose
+```
 
 # 3. Prepare and run op-geth
 
