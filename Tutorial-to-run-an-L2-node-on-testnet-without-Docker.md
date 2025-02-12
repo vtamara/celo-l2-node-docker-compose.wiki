@@ -1,0 +1,17 @@
+# 1. Introduction
+
+I wanted to run a Celo node on my operating system OpenBSD/adJ 7.6
+
+Since Docker doesn't work there, thanks to God I was able to modify the repository vtamara/celo-l2-node-docker-compose not to use Docker.
+
+In this tutorial I explain how to run it without Docker, procedure that can be used on OpenBSD/adJ but also on Linux.
+
+# 2. Requirements and initial configuration
+
+
+# 3. Prepare and run op-geth
+
+# 4. Prepare and run op-node
+
+
+# 5. Conclusions 
