@@ -16,15 +16,17 @@ As the original repository explains the hardware requirements are:
 
 Regarding software go 1.23, a shell (we used zsh and bash without issue).
 
-The followin screenshots shows two example platforms we used to test:
-
-1. OpenBSD/adJ 7.6
-    ![image](https://github.com/user-attachments/assets/8354fc91-90ed-43d6-a1a6-71e59235a4ae)
-
-2. Linux en CodeSpace de github
-    ![image](https://github.com/user-attachments/assets/d44ddca6-3515-44a8-9f03-9d3fe2fa773b)
+The following screenshots shows two example platforms we used to test:
 
 Either two terminals to run `op-geth` in one and `op-node` in the  other or `tmux` with two panels.
+
+
+1. OpenBSD/adJ 7.6 with `tmux`
+    ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
+
+2. Linux en CodeSpace de github con 2 terminales
+    ![image](https://github.com/user-attachments/assets/d44ddca6-3515-44a8-9f03-9d3fe2fa773b)
+
 
 Clone the branch `outside-docker` of the repository like this:
 
