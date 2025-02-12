@@ -14,7 +14,7 @@ As the original repository explains the hardware requirements are:
 * 500 GB SSD (NVME Recommended)
 * 100mb/s+ Download
 
-Regarding software go 1.23, a shell (zsh and bas tested) and either two terminals  or `tmux` with two panels (to run `op-geth` in one and `op-node` in the  other).
+Regarding software go 1.23, a shell (`zsh` and `bash` tested) and either two terminals  or `tmux` with two panels (to run `op-geth` in one and `op-node` in the  other).
 
 The following screenshots shows two platforms that we used to test:
 
