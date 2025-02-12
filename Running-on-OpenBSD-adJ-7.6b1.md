@@ -53,7 +53,7 @@ INFO [01-23|13:55:49.648] Chain ID:  1 (mainnet)
 GETH_NETWORKID is not enough.
 
 
-# 2. Attempting to run minimally on OpenBSD
+# 2. Running minimally on OpenBSD
 
 Reading https://docs.optimism.io/builders/node-operators/tutorials/mainnet I think it should be nough to run op-geth and then op-node with the correct parameters.
 
@@ -186,7 +186,9 @@ Checking the log in Linux it has:
 Chain ID:  44787 (unkown)
 ```
 
-We posted question: https://github.com/celo-org/op-geth/issues/319
+We posted question: https://github.com/celo-org/op-geth/issues/319 and in discord and found that the chain id is from the genesis file.
+
+But that was not enough, we explored in detail in a codespace of github and found that the way that Docker sets the environment must be replicated correctly and that is with `env` and passing the sequence of environment variables required (from the files `config/alfajores/op-geth.env` and `.env`).  I guess must be done this way because the script `scripts/start-op-geth.sh` uses `exec`.
 
 
 ## 2.2 op-node
