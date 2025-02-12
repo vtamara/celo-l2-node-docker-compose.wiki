@@ -1,0 +1,52 @@
+# 1. Introduction
+
+I wanted to run a Celo node for testnet on my operating system OpenBSD/adJ 7.6
+
+Since Docker doesn't work there, thanks to God I was able to modify the repository vtamara/celo-l2-node-docker-compose not to use Docker.
+
+In this tutorial I explain how to run a node without Docker, procedure that can be used on OpenBSD/adJ but also on Linux.
+
+
+# 2. Requirements and initial configuration
+
+As the original repository explains the hardware requirements are:
+* 16GB+ RAM
+* 500 GB SSD (NVME Recommended)
+* 100mb/s+ Download
+
+Regarding software go 1.23, a shell (we used zsh and bash without issue).
+
+The followin screenshots shows two example platforms we used to test:
+
+1. OpenBSD/adJ 7.6
+![image](https://github.com/user-attachments/assets/8354fc91-90ed-43d6-a1a6-71e59235a4ae)
+
+2. Linux en CodeSpace de github
+![image](https://github.com/user-attachments/assets/fa6a98ef-3c49-4c9f-97f3-8617d657a75c)
+
+
+Either two terminals to run `op-geth` in one and `op-node` in the  other or `tmux` with two panels.
+
+Clone the branch `outside-docker` of the repository like this:
+
+```
+git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-compose
+cd  celo-l2-node-docker-compose
+```
+
+Then 
+
+# 3. Prepare and run op-geth
+
+```
+./scripts/prepare-and-run-op-geth.sh
+```
+
+# 4. Prepare and run op-node
+
+```
+./scripts/prepare-and-run-op-geth.sh
+```
+
+
+# 5. Conclusions 
