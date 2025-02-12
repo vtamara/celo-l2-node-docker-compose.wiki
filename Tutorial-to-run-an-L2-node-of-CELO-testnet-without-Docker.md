@@ -1,10 +1,8 @@
 # 1. Introduction
 
-I wanted to run a Celo node for testnet on my operating system OpenBSD/adJ 7.6
+I wanted to run a Celo node for testnet on my operating system OpenBSD/adJ 7.6, where Docker doesn't work.  Thanks to God I was able to modify the repository https://github.com/celo-org/celo-l2-node-docker-compose in my branch `oustide-docker`  of my fork to work without Docker.
 
-Since Docker doesn't work there, thanks to God I was able to modify the repository https://github.com/celo-org/celo-l2-node-docker-compose in my branch `oustide-docker`  of my fork to work without Docker.
-
-In the process I received help from the developers and I could send 2 Pull Requests that were merged to improve the celo-org repository.
+In the process I received help from the developers of the Celo blockchain and I could send 2 Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository.
 
 In this tutorial I explain how to run a node without Docker using my branch of the repository.  This procedure can be done on OpenBSD/adJ but also on Linux.
 
