@@ -2,9 +2,11 @@
 
 I wanted to run a Celo node for testnet on my operating system OpenBSD/adJ 7.6
 
-Since Docker doesn't work there, thanks to God I was able to modify the repository vtamara/celo-l2-node-docker-compose not to use Docker.
+Since Docker doesn't work there, thanks to God I was able to modify the repository https://github.com/celo-org/celo-l2-node-docker-compose in my branch `oustide-docker`  of my fork to work without Docker.
 
-In this tutorial I explain how to run a node without Docker, procedure that can be used on OpenBSD/adJ but also on Linux.
+In the process I received help from the developers and I could send 2 Pull Requests that were merged to improve the celo-org repository.
+
+In this tutorial I explain how to run a node without Docker using my branch of the repository.  This procedure can be done on OpenBSD/adJ but also on Linux.
 
 
 # 2. Requirements and initial configuration
@@ -40,11 +42,30 @@ cp alfajores.env .env
 
 # 3. Prepare and run op-geth
 
+Run the script to do it with:
 ```
 ./scripts/prepare-and-run-op-geth.sh
 ```
 
-# 4. Prepare and run op-node
+This script will:
+
+1. If needed clones and compiles `op-geth`  in `$CELO_PATH` (`./` by default)
+2. In `$CELO_PATH` it creates the directories needed (i.e. `chainconfig`,  `scripts`, `shared` and `geth`)
+3. Prepares the sequence of environment variables using the files `config/alfajores/op-geth.env` and  `.env` 
+4. Runs `scripts/start-op-geth.sh`  with `env` to pass the sequence of environment variables
+
+Of the default directory structure I want to emphazise on:
+
+```
+celo-l2-node-docker-compose
+|- op-geth
+On its default operation you will end with a `geth` binary at `op-geth/build/bin/geth`
+
+The last step will start an `op-geth` and some important things that you should be able to seen in its copious out are the following:
+```
+...
+
+
 
 ```
 ./scripts/prepare-and-run-op-geth.sh
