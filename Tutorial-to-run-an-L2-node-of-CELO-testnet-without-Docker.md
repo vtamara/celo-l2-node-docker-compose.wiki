@@ -25,8 +25,7 @@ Either two terminals to run `op-geth` in one and `op-node` in the  other or `tmu
     ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
 
 2. Linux en CodeSpace de github con 2 terminales
-    ![image](https://github.com/user-attachments/assets/d44ddca6-3515-44a8-9f03-9d3fe2fa773b)
-
+    ![image](https://github.com/user-attachments/assets/be122c8e-68da-4cf2-b02f-ba92ec144caa)
 
 Clone the branch `outside-docker` of the repository like this:
 
@@ -35,7 +34,12 @@ git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-com
 cd  celo-l2-node-docker-compose
 ```
 
-Then 
+Then prepare the `.env` file:
+
+```
+cp alfajores.env .env
+```
+
 
 # 3. Prepare and run op-geth
 
