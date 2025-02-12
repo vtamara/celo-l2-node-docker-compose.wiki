@@ -14,27 +14,24 @@ As the original repository explains the hardware requirements are:
 * 500 GB SSD (NVME Recommended)
 * 100mb/s+ Download
 
-Regarding software go 1.23, a shell (we used zsh and bash without issue).
+Regarding software go 1.23, a shell (zsh and bas tested) and either two terminals  or `tmux` with two panels (to run `op-geth` in one and `op-node` in the  other).
 
-The following screenshots shows two example platforms we used to test:
-
-Either two terminals to run `op-geth` in one and `op-node` in the  other or `tmux` with two panels.
-
+The following screenshots shows two platforms that we used to test:
 
 1. OpenBSD/adJ 7.6 with `tmux`
     ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
 
-2. Linux en CodeSpace de github con 2 terminales
-    ![image](https://github.com/user-attachments/assets/be122c8e-68da-4cf2-b02f-ba92ec144caa)
+2. Ubuntu 20.04.6 in a CodeSpace of github with 2 terminals
+    ![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
 
-Clone the branch `outside-docker` of the repository like this:
+Clone the branch `outside-docker` of this repository:
 
 ```
 git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-compose
 cd  celo-l2-node-docker-compose
 ```
 
-Then prepare the `.env` file:
+And prepare the `.env`:
 
 ```
 cp alfajores.env .env
