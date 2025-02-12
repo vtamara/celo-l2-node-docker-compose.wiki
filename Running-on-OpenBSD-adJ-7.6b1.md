@@ -197,6 +197,8 @@ After that it runs in the correct chain id, and its log includes:
 
 ```
 ...
+INFO [02-12|05:38:34.660] Chain ID:  44787 (unknown)
+...
 ERROR[02-12|05:34:30.380] Error trying to get fee currency context in txpool. cause="failed to get registered tokens: no contract code at given address"
 ...
 INFO [02-12|05:34:30.431] New local node record                    seq=1,739,287,358,960 id=8f6c60be979a730c ip=127.0.0.1 udp=30303 tcp=30303
@@ -207,6 +209,10 @@ INFO [02-12|05:34:30.435] WebSocket enabled                        url=ws://0.0.
 INFO [02-12|05:34:30.435] HTTP server started                      endpoint=0.0.0.0:8551 auth=true  prefix= cors=localhost vhosts=*
 ```
 
+that is like the log in Linux with Docker.
+
+Regarding ports it opens:
+
 ```
 % fstat | grep geth | grep internet | grep -v "[>]"      
 vtamara  geth       41344   55* internet stream tcp 0x0 *:30303
@@ -215,6 +221,16 @@ vtamara  geth       41344   66* internet stream tcp 0x0 *:8545
 vtamara  geth       41344   67* internet stream tcp 0x0 *:8546
 vtamara  geth       41344   68* internet stream tcp 0x0 *:8551
 ```
+
+From the docker-compose we see:
+
+| Port | Protocol | Usage | 
+|---|---|---|
+| 30303 | TCP and UDP | P2P |
+| 8545 | TCP | HTTP |
+| 8546 | TCP | WebSocket |
+| 8551 | TCP | HTTP |
+
 
 
 ## 2.2 op-node
