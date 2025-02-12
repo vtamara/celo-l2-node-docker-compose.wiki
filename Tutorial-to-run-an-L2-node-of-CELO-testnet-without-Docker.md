@@ -19,11 +19,10 @@ Regarding software go 1.23, a shell (we used zsh and bash without issue).
 The followin screenshots shows two example platforms we used to test:
 
 1. OpenBSD/adJ 7.6
-![image](https://github.com/user-attachments/assets/8354fc91-90ed-43d6-a1a6-71e59235a4ae)
+    ![image](https://github.com/user-attachments/assets/8354fc91-90ed-43d6-a1a6-71e59235a4ae)
 
 2. Linux en CodeSpace de github
-![image](https://github.com/user-attachments/assets/fa6a98ef-3c49-4c9f-97f3-8617d657a75c)
-
+    ![image](https://github.com/user-attachments/assets/d44ddca6-3515-44a8-9f03-9d3fe2fa773b)
 
 Either two terminals to run `op-geth` in one and `op-node` in the  other or `tmux` with two panels.
 
