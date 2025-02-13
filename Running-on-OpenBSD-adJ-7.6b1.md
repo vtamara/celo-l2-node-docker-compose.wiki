@@ -317,3 +317,10 @@ fatal error: out of memory
 goroutine 253921 gp=0xc000c04380 m=7 mp=0xc0004b2008 [running]:
 ```
 
+Memory checked with htop will come to 2.8G with more than 11GB free.
+
+Probando se usa un máximo cercano al máximo posible de ulimit:
+ulimit -d 127000000
+ulimit -s 10000
+ulimit -l 120000
+ulimit -m 12000000
