@@ -62,6 +62,7 @@ celo-l2-node-docker-compose
 |     |- bin
 |       |- geth
 |-  
+```
 
 On its default operation you will end with a `geth` binary at `op-geth/build/bin/geth`
 
