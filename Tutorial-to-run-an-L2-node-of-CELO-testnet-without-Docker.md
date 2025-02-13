@@ -78,10 +78,20 @@ INFO [02-13|04:01:42.257] Consensus: Optimism
 
 # 5. Sync
 
-Initially log of `op-geth` will include a lot of:
+Initially log of `op-geth` will include several like:
 ```
 INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
 ```
+intermixed with fewer:
+```
+INFO [02-13|05:06:08.481] Syncing: chain download in progress      synced=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
+```
+
+Ignore the errors like:
+```
+WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+```
+
 while `op-node` will include later:
 ```
 INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
