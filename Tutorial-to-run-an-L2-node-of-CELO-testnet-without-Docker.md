@@ -39,7 +39,7 @@ cp alfajores.env .env
 
 # 3. Prepare and run `op-geth`
 
-Run the script to do it with:
+Run the script 
 ```
 ./scripts/prepare-and-run-op-geth.sh
 ```
@@ -88,8 +88,35 @@ INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)
 
 # 4. Prepare and run `op-node`
 
+Run the script
+```
+./scripts/prepare-and-run-op-node.sh
+```
 
-# 5. Sync
+After that $CELO_PATH will have new directories including:
+
+```
+celo-l2-node-docker-compose
+...
+|-- opnode_discovery_db
+|   |-- 000002.ldb
+...
+|-- opnode_peerstore_db
+|   |-- 000004.log
+...
+|-- optimism
+...
+|   |-- op-node
+...
+|   |   |-- bin
+|   |   |   `-- op-node
+...
+```
+
+And the copious output will show that it is syncing as explained below.
+
+
+# 5. Syncing with testnet
 
 Initially log of `op-geth` will include some warnings to ignore for the moment like:
 ```
@@ -131,4 +158,4 @@ INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombit
 
 while `op-node` will include later:
 
-# 5. Conclusions 
+# 6. Conclusions 
