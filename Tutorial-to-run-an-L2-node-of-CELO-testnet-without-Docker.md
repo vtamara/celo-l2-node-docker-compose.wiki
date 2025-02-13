@@ -58,7 +58,7 @@ This script will:
 After this, if you used the default $CELO_PATH as `./` your directory `celo-l2-node-docker-compose` will have several new directories and files including:
 
 ```
-celo-l2-node-docker-compose
+$CELO_PATH
 ...
 |-- chainconfig
 |   |-- genesis.json
@@ -107,7 +107,7 @@ Run the script
 After that $CELO_PATH will have new directories including:
 
 ```
-celo-l2-node-docker-compose
+$CELO_PATH
 ...
 |-- opnode_discovery_db
 |   |-- 000002.ldb
