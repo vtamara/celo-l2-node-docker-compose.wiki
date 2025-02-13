@@ -175,24 +175,29 @@ INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..
 ...
 ```
 
-It stops for a moment both and in `op-node` possibly updating the state:
+Then it stops for a moment both and in `op-node`, and the processor usage increases slightly --possibly updating the state. And then in
+the log of `op-node`:
 ```
 INFO [02-13|16:53:33.339] Optimistically queueing unsafe L2 execution payload id=e1d144..a12cd3:38528263                                                        
 ```
-and right away in `op-geth` imports the corresponding chain segments:
+and right away in `op-geth` log:
 ```
 INFO [02-13|16:53:33.402] Imported new potential chain segment     number=38,528,263 hash=e1d144..a12cd3 blocks=1         txs=1         mgas=0.044  elapsed=62.403ms      mgasps=0.702  snapdiffs=2.99MiB    triediffs=1.63MiB   triedirty=3.52MiB
 INFO [02-13|16:53:33.404] Chain head was updated                   number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs"                INFO 
 ```
 
-And agina in `op-node`:
+And again in `op-node`:
 ```
 INFO [02-13|16:53:33.405] Sync progress                            reason="new chain head block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583                         
 INFO [02-13|16:53:33.405] successfully processed payload           ref=e1d144..a12cd3:38528263 txs=1 
 ```
 
+During this operation we notice it also uses less than 5GB of memory, and the usage of the processor is also low.
 
 
 
 
 # 6. Conclusions 
+
+We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
+
