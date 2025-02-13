@@ -1,12 +1,10 @@
 # 1. Introduction
 
-If you are interested in understand by practicing how a CELO node operates, this tutorial might be for you.  It will help you to run a CELO node for testnet without Docker, to hopefully get a better idea  on how the moving parts coordinate.
+If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you run a CELO node for testnet without Docker, and possibly give you a better idea of ​​how the moving parts work together.
 
-Personally I wanted to run a Celo node for testnet on my operating system OpenBSD/adJ 7.6, where Docker doesn't work.  Thanks to God I was able to modify the repository https://github.com/celo-org/celo-l2-node-docker-compose in my branch `oustide-docker`  to work without Docker.
+Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God, I have been partially achieving this by slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my `oustide-docker` branch
 
-In the process I received help from the developers of the Celo blockchain and I could send 2 Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository.
-
-In this tutorial I explain how to run a node without Docker using my branch of the repository.  This procedure can be done on OpenBSD/adJ but also on Linux.
+In the process I have learned quite a bit about Celo, the upcoming L2 infrastructure, received help from the Celo blockchain developers, and was able to submit 2 Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository.
 
 
 # 2. Requirements and initial configuration
@@ -16,15 +14,19 @@ As the original repository explains the hardware requirements are:
 * 500 GB SSD (NVME Recommended)
 * 100mb/s+ Download
 
-Regarding software go 1.23, a shell (`zsh` and `bash` tested) and either two terminals  or `tmux` with two panels (to run `op-geth` in one and `op-node` in the  other).
+Regarding software:
+* go 1.23, 
+* a shell (`zsh` and `bash` tested) and 
+* either some terminals  or `tmux` with several panels (to run `op-geth`, `op-node` and maybe htop).
 
 The following screenshots shows two platforms that we used to test:
 
-1. OpenBSD/adJ 7.6 with `tmux`
+1. Ubuntu 20.04.6 in a CodeSpace of github with 2 terminals
+    ![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
+
+2. OpenBSD/adJ 7.6 with `tmux`
     ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
 
-2. Ubuntu 20.04.6 in a CodeSpace of github with 2 terminals
-    ![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
 
 Clone the branch `outside-docker` of this repository:
 
@@ -33,7 +35,7 @@ git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-com
 cd  celo-l2-node-docker-compose
 ```
 
-And prepare the `.env`:
+And prepare the `.env` file:
 
 ```
 cp alfajores.env .env
