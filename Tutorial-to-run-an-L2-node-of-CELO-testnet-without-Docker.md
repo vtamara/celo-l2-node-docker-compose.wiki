@@ -78,25 +78,45 @@ INFO [02-13|04:01:42.257] Consensus: Optimism
 
 # 5. Sync
 
-Initially log of `op-geth` will include several like:
+Initially log of `op-geth` will include some warnings to ignore for the moment like:
+```
+WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+```
+And several messages of the form:
 ```
 INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
 ```
-intermixed with fewer:
+that after some seconds will produce in the log of `op-node` a corresponding message with the same hash:
+```
+INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
+```
+
+Also less frequently in the `op-node` log you will see percentage advanced in messages of the form:
 ```
 INFO [02-13|05:06:08.481] Syncing: chain download in progress      synced=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
 ```
 
-Ignore the errors like:
+The syncing process in my case took less than 5G or RAM
+
+You will need to wait more than 4 hours to see a synced percentage close to 100%:
 ```
-WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+INFO [02-13|11:25:01.572] Syncing: chain download in progress      synced=99.98%  chain=31.91GiB   headers=38,502,346@14.51GiB  bodies=38,500,298@10.53GiB  receipts=38,500,298@6.87GiB   eta=4.801s            
 ```
 
+And then it will be fully synced and will start to produce different messages:
+```
+INFO [02-13|11:53:58.941] Chain head was updated                   number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms  age=8m7s
+INFO [02-13|11:53:59.525] Aborting state snapshot generation       root=367bca..5d9745 in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046             slots=6,955,533            storage=536.25MiB dangling=0 elapsed=28m56.045s    eta=1h6m59.491s
+INFO [02-13|11:53:59.535] Resuming state snapshot generation       root=94f30b..647f1e in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046             slots=6,955,533            storage=536.25MiB dangling=0 elapsed=28m56.055s    eta=1h6m59.514s
+INFO [02-13|11:53:59.791] Imported new potential chain segment     number=38,509,832 hash=ceb25b..8a6bf9 blocks=1         txs=1         mgas=0.044  elapsed=626.598ms     mgasps=0.070  age=8m7s    snapdiffs=3.02KiB  triediffs=1.57MiB   triedirty=919.74KiB
+INFO [02-13|11:53:59.808] Chain head was updated                   number=38,509,832 hash=ceb25b..8a6bf9 root=53e66b..459a68 elapsed=16.101773ms   age=8m7s
+WARN [02-13|11:54:07.368] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombits percentage=22
+```
+
+
+
+
 while `op-node` will include later:
-```
-INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
-INFO [02-13|04:09:59.804] Optimistically inserting unsafe L2 execution payload to drive EL sync id=eb05bc..adf960:38482479                                      
-INFO [02-13|04:09:59.808] Sync progress                            reason="new chain head block" l2_finalized=000000..000000:0 l2_safe=000000..000000:0 l2_pending_safe=000000..000000:0 l2_unsafe=eb05bc..adf960:38482479 l2_backup_unsafe=000000..000000:0 l2_time=1,739,437,799 
-```
 
 # 5. Conclusions 
