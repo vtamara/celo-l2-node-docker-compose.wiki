@@ -320,7 +320,14 @@ goroutine 253921 gp=0xc000c04380 m=7 mp=0xc0004b2008 [running]:
 Memory checked with htop will come to 2.8G with more than 11GB free.
 
 Probando se usa un máximo cercano al máximo posible de ulimit:
+```sh
 ulimit -d 127000000
 ulimit -s 10000
 ulimit -l 120000
 ulimit -m 12000000
+```
+
+After this it has been running long time and using less than 5GB of RAM.
+
+![image](https://github.com/user-attachments/assets/2bc6b916-5c21-4186-a209-484837dcffa8)
+
