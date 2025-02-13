@@ -167,6 +167,30 @@ INFO [02-13|11:53:59.808] Chain head was updated                   number=38,509
 INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombits percentage=22
 ```
 
+Once the chain index is completed the log of `op-node` shows that it recieves several signed execution payloads like:
+```
+INFO [02-13|16:53:03.864] Received signed execution payload from p2p id=e1d144..a12cd3:38528263 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
+INFO [02-13|16:53:04.864] Received signed execution payload from p2p id=60e821..ca216e:38528264 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
+INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..5831d1:38528265 peer=16Uiu2HAmAko2Kr3eAjM7tnshtEhYrxQYfKUvN2kwiygeFoBAoi8S txs=1
+...
+```
+
+It stops for a moment both and in `op-node` possibly updating the state:
+```
+INFO [02-13|16:53:33.339] Optimistically queueing unsafe L2 execution payload id=e1d144..a12cd3:38528263                                                        
+```
+and right away in `op-geth` imports the corresponding chain segments:
+```
+INFO [02-13|16:53:33.402] Imported new potential chain segment     number=38,528,263 hash=e1d144..a12cd3 blocks=1         txs=1         mgas=0.044  elapsed=62.403ms      mgasps=0.702  snapdiffs=2.99MiB    triediffs=1.63MiB   triedirty=3.52MiB
+INFO [02-13|16:53:33.404] Chain head was updated                   number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs"                INFO 
+```
+
+And agina in `op-node`:
+```
+INFO [02-13|16:53:33.405] Sync progress                            reason="new chain head block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583                         
+INFO [02-13|16:53:33.405] successfully processed payload           ref=e1d144..a12cd3:38528263 txs=1 
+```
+
 
 
 
