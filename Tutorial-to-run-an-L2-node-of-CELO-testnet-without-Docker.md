@@ -85,6 +85,13 @@ And the terminal of `op-geth` will have  a lot of messages, one important that y
 ...
 INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
 ```
+the log will also include some warnings to ignore for the moment:
+```
+...
+WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+...
+```
+
 
 # 4. Prepare and run `op-node`
 
@@ -118,11 +125,16 @@ And the copious output will show that it is syncing as explained below.
 
 # 5. Syncing with testnet
 
-Initially log of `op-geth` will include some warnings to ignore for the moment like:
+We noted that `op-node` doesn't require much memory but `op-node` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-node`:
+
+```sh
+ulimit -d 127000000
+ulimit -s 10000
+ulimit -l 120000
+ulimit -m 12000000
 ```
-WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
-```
-And several messages of the form:
+
+After that we noticed that it required less than 5G of RAM to sync. While it syncs it will log several messages of the form:
 ```
 INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
 ```
@@ -131,12 +143,10 @@ that after some seconds will produce in the log of `op-node` a corresponding mes
 INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
 ```
 
-Also less frequently in the `op-node` log you will see percentage advanced in messages of the form:
+Less frequently in the `op-geth` log you will see percentage advanced in messages of the form:
 ```
 INFO [02-13|05:06:08.481] Syncing: chain download in progress      synced=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
 ```
-
-The syncing process in my case took less than 5G or RAM
 
 You will need to wait more than 4 hours to see a synced percentage close to 100%:
 ```
@@ -156,6 +166,5 @@ INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombit
 
 
 
-while `op-node` will include later:
 
 # 6. Conclusions 
