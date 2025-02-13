@@ -38,7 +38,7 @@ cp alfajores.env .env
 ```
 
 
-# 3. Prepare and run op-geth
+# 3. Prepare and run `op-geth`
 
 Run the script to do it with:
 ```
@@ -56,18 +56,36 @@ Of the default directory structure I want to emphazise on:
 
 ```
 celo-l2-node-docker-compose
+|- .op-geth-exp.env
 |- op-geth
+|   |- build
+|     |- bin
+|       |- geth
+|-  
+
 On its default operation you will end with a `geth` binary at `op-geth/build/bin/geth`
 
 The last step will start an `op-geth` and some important things that you should be able to seen in its copious out are the following:
 ```
 ...
-
-
-
-```
-./scripts/prepare-and-run-op-geth.sh
+INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
+INFO [02-13|04:01:42.257] Consensus: Optimism     
 ```
 
+# 4. Prepare and run `op-node`
+
+
+# 5. Sync
+
+Initially log of `op-geth` will include a lot of:
+```
+INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
+```
+while `op-node` will include later:
+```
+INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
+INFO [02-13|04:09:59.804] Optimistically inserting unsafe L2 execution payload to drive EL sync id=eb05bc..adf960:38482479                                      
+INFO [02-13|04:09:59.808] Sync progress                            reason="new chain head block" l2_finalized=000000..000000:0 l2_safe=000000..000000:0 l2_pending_safe=000000..000000:0 l2_unsafe=eb05bc..adf960:38482479 l2_backup_unsafe=000000..000000:0 l2_time=1,739,437,799 
+```
 
 # 5. Conclusions 
