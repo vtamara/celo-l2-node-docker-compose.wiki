@@ -41,7 +41,7 @@ And prepare the `.env` file:
 cp alfajores.env .env
 ```
 
-# 3. Prepare and run `op-geth`
+# 3. Prepare and test run of `op-geth`
 
 Run the script 
 ```
