@@ -37,7 +37,6 @@ And prepare the `.env`:
 cp alfajores.env .env
 ```
 
-
 # 3. Prepare and run `op-geth`
 
 Run the script to do it with:
@@ -52,25 +51,39 @@ This script will:
 3. Prepares the sequence of environment variables using the files `config/alfajores/op-geth.env` and  `.env` 
 4. Runs `scripts/start-op-geth.sh`  with `env` to pass the sequence of environment variables
 
-Of the default directory structure I want to emphazise on:
+After this, if you used the default $CELO_PATH as `./` your directory `celo-l2-node-docker-compose` will have several new directories and files including:
 
 ```
 celo-l2-node-docker-compose
-|- .op-geth-exp.env
-|- op-geth
-|   |- build
-|     |- bin
-|       |- geth
-|-  
+...
+|-- chainconfig
+|   |-- genesis.json
+|   `-- rollup.json
+...
+|-- geth
+|   |-- geth
+|   |   |-- LOCK
+|   |   |-- chaindata
+|   |   |   |-- 000012.sst
+...
+|   |-- geth.ipc
+|   `-- keystore
+...
+|-- op-geth
+...
+|   |-- build
+|   |   |-- bin
+|   |   |   `-- geth
+...
+`-- shared
+    |-- jwt.txt
+    `-- op-node_p2p_priv.txt
 ```
 
-On its default operation you will end with a `geth` binary at `op-geth/build/bin/geth`
-
-The last step will start an `op-geth` and some important things that you should be able to seen in its copious out are the following:
+And the terminal of `op-geth` will have  a lot of messages, one important that you need to see to be sure that everything is goin good is:
 ```
 ...
 INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
-INFO [02-13|04:01:42.257] Consensus: Optimism     
 ```
 
 # 4. Prepare and run `op-node`
