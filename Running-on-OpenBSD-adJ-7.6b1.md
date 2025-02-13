@@ -298,4 +298,22 @@ The configuration where this happened was:
 
 I will try in another machine with more resources.
 
+* AMD Ryzen 5 4600G with Radeon Graphics, 3700.01 MHz, 17-60-01, patch 08600106
+* RAM: 16GB, 13GB available
+* Hard disk: 55G available
+
+
+The same happened:
+
+```
+INFO [02-13|04:49:37.976] Forkchoice requested sync to new head    number=38,484,857 hash=3053c2..7af884                                                        
+INFO [02-13|04:49:38.874] Forkchoice requested sync to new head    number=38,484,858 hash=3fc949..c9fe8f                                                        
+WARN [02-13|04:49:38.988] Unable to send to InfluxDB               err="Post \"http://influxdb:8086/write?consistency=&db=opgeth&precision=ns&rp=\": context dea
+dline exceeded (Client.Timeout exceeded while awaiting headers)"                                                                                                
+INFO [02-13|04:49:39.435] Syncing: state download in progress      synced=1.13% state=98.37MiB accounts=9757@2.18MiB   slots=356,048@76.26MiB codes=2698@19.93Mi
+B eta=1h17m18.171s                                                                                                                                              
+fatal error: out of memory                                                                                                                                      
+                                                                                                                                                                
+goroutine 253921 gp=0xc000c04380 m=7 mp=0xc0004b2008 [running]:
+```
 
