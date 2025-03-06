@@ -377,3 +377,17 @@ $ curl http://localhost:8086/api/v2/setup \
 ```
 
 And then from http://localhost:8086 I logged in and created a bucket of name `opgeth`
+
+In `op-geth/metrics/config.go` veo valores por defecto:
+
+```
+InfluxDBDatabase: "geth",                                                                                                                                     
+InfluxDBUsername: "test",                                                                                                                                     
+InfluxDBPassword: "test",                                                                                                                                     
+InfluxDBTags:     "host=localhost",                                                                                                                           
+                                                                                                                                                                
+// influxdbv2-specific flags                                                                                                                                  
+EnableInfluxDBV2:     false,                                                                                                                                  
+InfluxDBToken:        "test",  
+InfluxDBBucket:       "geth",                                                                                                                                 
+InfluxDBOrganization: "geth",    
