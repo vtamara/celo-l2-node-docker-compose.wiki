@@ -391,3 +391,6 @@ EnableInfluxDBV2:     false,
 InfluxDBToken:        "test",  
 InfluxDBBucket:       "geth",                                                                                                                                 
 InfluxDBOrganization: "geth",    
+```
+
+We notice it is configured to run with influxdb v1, but on OpenBSD/adJ the package is v2, so we prefer to omit metrics initially.
