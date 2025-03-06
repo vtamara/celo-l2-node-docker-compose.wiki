@@ -331,3 +331,49 @@ After this it has been running long time and using less than 5GB of RAM.
 
 ![image](https://github.com/user-attachments/assets/2bc6b916-5c21-4186-a209-484837dcffa8)
 
+
+## 2.4 `influxdb` 
+
+The repository doesn't have a script to start it. The docker-composer.yml is:
+```
+  influxdb:                                                                                                                                                     
+    platform: linux/amd64                                                                                                                                       
+    image: influxdb:${IMAGE_TAG__INFLUXDB:-1.8}                                                                                                                 
+    restart: unless-stopped                                                                                                                                     
+    env_file:                                                                                                                                                   
+      - ./envs/common/influxdb.env                                                                                                                              
+    volumes:                                                                                                                                                    
+      - ./docker/influxdb/influx_init.iql:/docker-entrypoint-initdb.d/influx_init.iql                                                                           
+      - influxdb_data:/var/lib/influxdb                                                                                                                         
+    ports:                                                                                                                                                      
+      - ${PORT__INFLUXDB:-8086}:8086    
+```
+
+So we assume that container already starts the database.  
+`envs/common/influxdb.env is just 
+```
+INFLUXDB_HTTP_AUTH_ENABLED=false
+```
+ln -s /var/influxdb influxdb_data
+
+Since according to https://docs.influxdata.com/influxdb/v2/install/use-docker-compose/ "Runs any custom initialization scripts mounted inside the container’s /docker-entrypoint-initdb.d/ path."
+
+And the contents of docker/influxdb/influx_init.iql is
+```
+CREATE DATABASE "historical-rpc-node"
+CREATE DATABASE "opgeth
+```
+
+We run:
+```
+curl http://localhost:8090/api/v2/setup \
+  --data '{
+            "username": "usuario",
+            "password": "clavelarga",
+            "token": "TOKEN",
+            "bucket": "BUCKET_NAME",
+            "org": "ORG_NAME"
+        }'
+```
+
+
