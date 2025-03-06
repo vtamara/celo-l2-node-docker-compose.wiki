@@ -365,8 +365,8 @@ CREATE DATABASE "opgeth
 ```
 
 We run:
-```
-curl http://localhost:8090/api/v2/setup \
+```sh
+$ curl http://localhost:8086/api/v2/setup \
   --data '{
             "username": "usuario",
             "password": "clavelarga",
@@ -376,4 +376,4 @@ curl http://localhost:8090/api/v2/setup \
         }'
 ```
 
-
+And then from http://localhost:8086 I logged in and created a bucket of name `opgeth`
