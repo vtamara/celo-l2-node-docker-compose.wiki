@@ -2,15 +2,15 @@
 
 If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker.
 
-Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither allows to run a node with historical data.  Out of the 8 docker components of the original `celo-l2-node-docker-compose` repository we just "de-dockerized" 4:
+Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.  Out of the 8 docker components of the original `celo-l2-node-docker-compose` repository we just "de-dockerized" 3:
 
 | Docker component | De-dockerized | Why |
 |---|---|---|
-| historical-rpc-node | No | Not needed for new nodes, neither testing |
-| healthcheck | No | Specific for Docker, not needed.|
-| eigenda-proxy | Yes | |
-| op-geth | Yes | Fundamental 1 (execution) |
-| op-node | Yes | Fundamental 2 (consensus) |
+| historical-rpc-node | No | Not needed for new nodes, neither for testing |
+| healthcheck | No | Specific for Docker, not needed for testing.|
+| eigenda-proxy | Yes |  Proxy and cache to make faster operations |
+| op-geth | Yes | Execution |
+| op-node | Yes | Consensus |
 | prometheus | No | Just for metrics, not needed for testing |
 | grafana | No | Just for metrics, not needed for testing |
 | influxdb | No | Just for metrics, not needed for testing |
