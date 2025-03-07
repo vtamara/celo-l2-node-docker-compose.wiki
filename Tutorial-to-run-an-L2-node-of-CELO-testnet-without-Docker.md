@@ -1,10 +1,12 @@
 # 1. Introduction
 
-If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you run a CELO node for testnet without Docker, and possibly give you a better idea of ​​how the moving parts work together.
+If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to run a CELO node for testnet without Docker, and hopefully you will gain understanding of how the moving parts work together.
 
 Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God, I have been partially achieving this by slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my `oustide-docker` branch
 
-In the process I have learned quite a bit about Celo, the upcoming L2 infrastructure, received help from the Celo blockchain developers, and was able to submit 2 Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository.
+In the process I have learned a bit about Celo, the upcoming L2 infrastructure, received help from the Celo blockchain developers, and was able to submit 2 small Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository:
+* https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
+* https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
 
 
 # 2. Requirements and initial configuration
