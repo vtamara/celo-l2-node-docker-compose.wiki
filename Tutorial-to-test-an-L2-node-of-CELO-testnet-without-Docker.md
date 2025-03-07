@@ -6,14 +6,14 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 
 | Docker component | De-dockerized | Why |
 |---|---|---|
-| historical-rpc-node | No | Not needed for new nodes, neither for testing |
-| healthcheck | No | Specific for Docker, not needed for testing.|
-| eigenda-proxy | Yes |  Proxy and cache to make faster operations |
 | op-geth | Yes | Execution |
 | op-node | Yes | Consensus |
+| eigenda-proxy | Yes |  Proxy and cache to make faster operations |
+| healthcheck | No | Specific for Docker, not needed for testing.|
 | prometheus | No | Just for metrics, not needed for testing |
 | grafana | No | Just for metrics, not needed for testing |
 | influxdb | No | Just for metrics, not needed for testing |
+| historical-rpc-node | No | Not needed for new nodes, neither for testing |
 
 Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch, and adding there scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
