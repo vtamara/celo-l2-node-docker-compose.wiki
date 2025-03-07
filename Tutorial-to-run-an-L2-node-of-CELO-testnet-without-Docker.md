@@ -6,14 +6,14 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 
 | Docker component | De-dockerized | Why |
 |---|---|---|
-| historical-rpc-node | No | Not needed for new nodes |
+| historical-rpc-node | No | Not needed for new nodes, neither testing |
 | healthcheck | Want | |
 | eigenda-proxy | Want | |
 | op-geth | Yes | Fundamental 1 |
 | op-node | Yes | Fundamental 2 |
-| prometheus | No | Monitoring resources and metrics an possibility to alert |
-| grafana | No | Presents resources and metrics |
-| influxdb | No | Collects data to present metrics (requires version 1 and we had available version 2) |
+| prometheus | No | Just for metrics, not needed for testing |
+| grafana | No | Just for metrics, not needed for testing |
+| influxdb | No | Just for metrics, not needed for testing |
 
 Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in Discord, I have been partially achieving this an learning by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch
