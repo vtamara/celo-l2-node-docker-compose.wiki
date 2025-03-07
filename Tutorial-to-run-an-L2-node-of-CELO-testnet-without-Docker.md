@@ -1,6 +1,6 @@
 # 1. Introduction
 
-If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker, and hopefully to gain more understanding of how the moving parts work together.
+If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker.
 
 Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither historical data.  Out of the 8 docker components of the original `celo-l2-node-dockr-compose` repository we just "de-dockerized" 3:
 
