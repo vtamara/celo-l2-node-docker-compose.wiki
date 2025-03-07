@@ -109,7 +109,12 @@ INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)
 
 # 4. Prepare and run `op-node`
 
-Run the script
+By default the op-node of the repository is configure to look for op-geth in a host called `op-geth` for that reason it is necessary to edit `/etc/hosts` and add:
+```
+127.0.0.1 op-geth
+```
+
+After that run the script
 ```
 ./scripts/prepare-and-run-op-node.sh
 ```
