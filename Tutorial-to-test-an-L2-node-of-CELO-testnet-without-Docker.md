@@ -15,7 +15,7 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 | grafana | No | Just for metrics, not needed for testing |
 | influxdb | No | Just for metrics, not needed for testing |
 
-Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in Discord, I have been partially achieving this an learning by:
+Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I have been partially achieving this an learning by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch
 * Port the tool `just` to adJ/OpenBSD
 * Propose 2 small Pull Requests for the upstream repository that were merged:
@@ -139,7 +139,7 @@ And the copious output will show that it is syncing as explained below.
 
 # 5. Syncing with testnet
 
-We noted that `op-geth` doesn't require much memory but `op-node` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-node`:
+We noted that `op-node` doesn't require much memory but `op-geth` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-geth`:
 
 ```sh
 ulimit -d 127000000
