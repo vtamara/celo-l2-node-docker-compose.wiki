@@ -220,13 +220,12 @@ We were able to syncronize with testnet and operate there with under 5GB or RAM,
 
 # 7. 
 
-As described in the {Ethereum Yellow Paper}, Ethereum is a protocol based on the EVM (Ethereum Virtual Machine) that executes sequentially transactions using contracts (or programs) on a state, to modify such state and produce a new one.   The state includes the balance of each wallet/address as well as the contracts that can be executed, the transactions include sending/receiving or executing contracts.  Each validator needs to have the current state and executes the transaction and contracts with the EVM in order to calculte the next state, all the validators have to agree on the next state.
+As described in the {Ethereum Yellow Paper}, Ethereum is a protocol based on the EVM (Ethereum Virtual Machine) that executes sequentially transactions using contracts (or programs) on a state, to modify such state and produce a new one.   The state includes the balance of each wallet/address as well as the contracts that can be executed, the transactions include sending/receiving or executing contracts.  Each validator needs to have the current state and executes the transaction and contracts with the EVM in order to calculte the next state, all the validators have to agree on the next state.  The history of states is kept as a chain of blocks with cryptographic signatures that ensures the validity of the transactions from on state/block to the next one.
 
-In the practice this allows for example that Alice sends from her wallet with balance 10 for example 5 coins to the wallet of Bob with inital balnce 5, and that after the transaction, all the validators will agree that the Alice wallet will have 5 coins (minus transacation fees or gas) and that Bob wallets will have 10 coins (supposing no one else did transaction with Alice and Bob's wallet for this example, although in practice it could be possible and all the validators would calculate the same new state).
-
-
+In the practice this allows for example that Alice sends 5 coins from her wallet with balance 10 to the wallet of Bob with inital balnce 3, and that after the transaction, all the validators will agree that the Alice wallet will have 5 coins (minus transacation fees or gas) and that Bob's wallet will have 8 coins (supposing no one else interacted with Alice's and Bob's wallets during that transaction).
 
 
+According to 
 
 # 8. References
 
