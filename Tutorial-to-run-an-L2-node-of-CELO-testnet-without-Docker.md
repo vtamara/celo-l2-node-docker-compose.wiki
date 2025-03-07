@@ -1,8 +1,8 @@
 # 1. Introduction
 
-If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker.
+If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker.
 
-Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither historical data.  Out of the 8 docker components of the original `celo-l2-node-dockr-compose` repository we just "de-dockerized" 3:
+Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither historical data.  Out of the 8 docker components of the original `celo-l2-node-dockr-compose` repository we just "de-dockerized" 4:
 
 | Docker component | De-dockerized | Why |
 |---|---|---|
@@ -15,11 +15,12 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 | grafana | No | Presents resources and metrics |
 | influxdb | No | Collects data to present metrics (requires version 1 and we had available version 2) |
 
-Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God, I have been partially achieving this by slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my `oustide-docker` branch
-
-In the process I have learned a bit about Celo, the upcoming L2 infrastructure, received help from the Celo blockchain developers, and was able to submit 2 small Pull Requests that were merged to improve the celo-org/celo-l2-node-docker-compose repository:
-* https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
-* https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
+Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in Discord, I have been partially achieving this an learning by:
+* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch
+* Port the tool `just` to adJ/OpenBSD
+* Propose 2 small Pull Requests for the upstream repository that were merged:
+  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
+  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
 
 
 # 2. Requirements and initial configuration
