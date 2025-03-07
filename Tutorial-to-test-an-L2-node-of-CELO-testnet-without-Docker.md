@@ -209,9 +209,11 @@ INFO [02-13|16:53:33.405] successfully processed payload           ref=e1d144..a
 During this operation we notice it also uses less than 5GB of memory, and the usage of the processor is also low.
 
 
+# 6. eigenda-proxy
 
+ 
 
-# 6. Conclusions 
+# 7. Conclusions 
 
 We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
 
