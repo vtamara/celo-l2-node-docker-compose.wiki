@@ -1,6 +1,19 @@
 # 1. Introduction
 
-If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to run a CELO node for testnet without Docker, and hopefully you will gain understanding of how the moving parts work together.
+If you are interested in understanding how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker, and hopefully to gain more understanding of how the moving parts work together.
+
+Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither historical data.  Out of the 8 docker components of the original `celo-l2-node-dockr-compose` repository we just "de-dockerized" 3:
+
+| Docker component | De-dockerized | Why |
+|---|---|
+| historical-rpc-node | No | Not needed for new nodes |
+| healthcheck | Want | |
+| eigenda-proxy | Want | |
+| op-geth | Yes | Fundamental 1 |
+| op-node | Yes | Fundamental 2 |
+| prometheus | No | Monitoring resources and metrics an possibility to alert |
+| grafana | No | Presents resources and metrics |
+| influxdb | No | Collects data to present metrics (requires version 1 and we had available version 2) |
 
 Personally, what motivated me was running a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God, I have been partially achieving this by slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my `oustide-docker` branch
 
@@ -19,7 +32,7 @@ As the original repository explains the hardware requirements are:
 Regarding software:
 * go 1.23, 
 * a shell (`zsh` and `bash` tested) and 
-* either some terminals  or `tmux` with several panels (to run `op-geth`, `op-node` and maybe htop).
+* either some terminals  or `tmux` with several panels (to run `op-geth`, `op-node` and maybe `htop`).
 
 The following screenshots shows two platforms that we used to test:
 
@@ -43,7 +56,7 @@ And prepare the `.env` file:
 cp alfajores.env .env
 ```
 
-# 3. Prepare and test run of `op-geth`
+# 3. Prepare and run `op-geth`
 
 Run the script 
 ```
@@ -52,7 +65,7 @@ Run the script
 
 This script will:
 
-1. If needed clones and compiles `op-geth`  in `$CELO_PATH` (`./` by default)
+1. If needed clone and compiles `op-geth`  in `$CELO_PATH` (`./` by default)
 2. In `$CELO_PATH` it creates the directories needed (i.e. `chainconfig`,  `scripts`, `shared` and `geth`)
 3. Prepares the sequence of environment variables using the files `config/alfajores/op-geth.env` and  `.env` 
 4. Runs `scripts/start-op-geth.sh`  with `env` to pass the sequence of environment variables
@@ -90,12 +103,6 @@ And the terminal of `op-geth` will have  a lot of messages, one important that y
 ```
 ...
 INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
-```
-the log will also include some warnings to ignore for the moment:
-```
-...
-WARN [02-13|05:06:08.582] Got error while sending a ping to InfluxDB, trying to recreate client err="Get \"http://influxdb:8086/ping\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
-...
 ```
 
 
