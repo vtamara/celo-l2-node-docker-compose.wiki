@@ -139,7 +139,7 @@ And the copious output will show that it is syncing as explained below.
 
 # 5. Syncing with testnet
 
-We noted that `op-node` doesn't require much memory but `op-node` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-node`:
+We noted that `op-geth` doesn't require much memory but `op-node` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-node`:
 
 ```sh
 ulimit -d 127000000
@@ -177,7 +177,7 @@ INFO [02-13|11:53:59.808] Chain head was updated                   number=38,509
 INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombits percentage=22
 ```
 
-Once the chain index is completed the log of `op-node` shows that it recieves several signed execution payloads like:
+Once the chain index is completed the log of `op-node` shows that it receives several signed execution payloads like:
 ```
 INFO [02-13|16:53:03.864] Received signed execution payload from p2p id=e1d144..a12cd3:38528263 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
 INFO [02-13|16:53:04.864] Received signed execution payload from p2p id=60e821..ca216e:38528264 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
@@ -185,8 +185,7 @@ INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..
 ...
 ```
 
-Then it stops for a moment both and in `op-node`, and the processor usage increases slightly --possibly updating the state. And then in
-the log of `op-node`:
+Then it stops for a moment both and in `op-node`, and the processor usage increases slightly --possibly updating the state. And then in the log of `op-node`:
 ```
 INFO [02-13|16:53:33.339] Optimistically queueing unsafe L2 execution payload id=e1d144..a12cd3:38528263                                                        
 ```
