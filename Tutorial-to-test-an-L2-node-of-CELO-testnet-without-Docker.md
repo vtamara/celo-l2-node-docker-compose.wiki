@@ -217,3 +217,18 @@ During this operation we notice it also uses less than 5GB of memory, and the us
 
 We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
 
+
+# 7. 
+
+As described in the {Ethereum Yellow Paper}, Ethereum is a protocol based on the EVM (Ethereum Virtual Machine) that executes sequentially transactions using contracts (or programs) on a state, to modify such state and produce a new one.   The state includes the balance of each wallet/address as well as the contracts that can be executed, the transactions include sending/receiving or executing contracts.  Each validator needs to have the current state and executes the transaction and contracts with the EVM in order to calculte the next state, all the validators have to agree on the next state.
+
+In the practice this allows for example that Alice sends from her wallet with balance 10 for example 5 coins to the wallet of Bob with inital balnce 5, and that after the transaction, all the validators will agree that the Alice wallet will have 5 coins (minus transacation fees or gas) and that Bob wallets will have 10 coins (supposing no one else did transaction with Alice and Bob's wallet for this example, although in practice it could be possible and all the validators would calculate the same new state).
+
+
+
+
+
+# 8. References
+
+* {Ethereum Yellow Paper 2025}. ETHEREUM: A SECURE DECENTRALISED GENERALISED TRANSACTION LEDGER
+SHANGHAI VERSION efc5f9a – 2025-02-04. https://ethereum.github.io/yellowpaper/paper.pdf
