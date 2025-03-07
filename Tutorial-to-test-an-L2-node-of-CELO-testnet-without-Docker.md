@@ -15,13 +15,13 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 | grafana | No | Just for metrics, not needed for testing |
 | influxdb | No | Just for metrics, not needed for testing |
 
-Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I have been partially achieving this and learning by:
+Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch, and adding there scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 * Port the tool `just` to adJ/OpenBSD
 * Propose 2 small Pull Requests for the upstream repository that were merged:
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-
+* Study ethereum, op-stack and eigenda-proxy.
 
 # 2. Requirements and initial configuration
 
