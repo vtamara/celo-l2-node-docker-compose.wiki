@@ -7,10 +7,10 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 | Docker component | De-dockerized | Why |
 |---|---|---|
 | historical-rpc-node | No | Not needed for new nodes, neither testing |
-| healthcheck | Want | |
-| eigenda-proxy | Want | |
-| op-geth | Yes | Fundamental 1 |
-| op-node | Yes | Fundamental 2 |
+| healthcheck | No | Specific for Docker, not needed.|
+| eigenda-proxy | Yes | |
+| op-geth | Yes | Fundamental 1 (execution) |
+| op-node | Yes | Fundamental 2 (consensus) |
 | prometheus | No | Just for metrics, not needed for testing |
 | grafana | No | Just for metrics, not needed for testing |
 | influxdb | No | Just for metrics, not needed for testing |
