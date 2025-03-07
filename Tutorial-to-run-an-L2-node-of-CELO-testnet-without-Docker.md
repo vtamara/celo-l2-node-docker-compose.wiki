@@ -5,7 +5,7 @@ If you are interested in understanding how a CELO node works by doing, this tuto
 Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics neither historical data.  Out of the 8 docker components of the original `celo-l2-node-dockr-compose` repository we just "de-dockerized" 3:
 
 | Docker component | De-dockerized | Why |
-|---|---|
+|---|---|---|
 | historical-rpc-node | No | Not needed for new nodes |
 | healthcheck | Want | |
 | eigenda-proxy | Want | |
