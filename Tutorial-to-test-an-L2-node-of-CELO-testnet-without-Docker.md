@@ -28,7 +28,7 @@ The popularity of these tools has brought slow transactions and increased transa
 * `op-node`, the rollup node that makes the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing the information sent to L1 and sending it cheaply.
 
 
-#3. Our modification to the `celo-l2-node-docker-composer` repository
+# 3. Our modification to the `celo-l2-node-docker-composer` repository
 
 Of the 8 Docker components in the original `celo-l2-node-docker-compose` repository, we simply "undockerized" 3 in our branch:
 
