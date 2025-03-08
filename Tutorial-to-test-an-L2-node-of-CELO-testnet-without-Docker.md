@@ -1,8 +1,8 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet Alfajores without Docker.
+If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you.
 
-Our experiment  just allows to test a CELO node in Alfajores, not to put one into production, because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.
+This tutorial will help you to test a CELO node for testnet Alfajores without Docker, note that the node you run will not be ready for production because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.
 
 Personally, what mobtivated me was testing a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
@@ -15,7 +15,7 @@ Personally, what mobtivated me was testing a Celo node on my OpenBSD/adJ 7.6 ope
 
 # 2. Concepts
 
-A blockchain (like Bitcoin) is a public ledger where the history of transactions/states and maintained in blocks, joining one block to the next one with cryptographic functions to ensure its validity and security.    The state includes the balance of each wallet/address and is public and available with a blockchain explorer.
+A blockchain (like Bitcoin) is a public ledger where the history of transactions/states are maintained in blocks, joining one block to the next one with cryptographic functions to ensure its validity and security.    The state includes the balance of each wallet/address and is public and available with a blockchain explorer.
 
 In the practice this allows for example that Alice sends 5 coins from her wallet (using her private key) with balance 10 to the wallet of Bob (knowing his public key/address) with inital balance 3, and that after the transaction, all the validators will agree that the Alice wallet has 5 coins and that Bob's wallet ends with 8 coins minus transaction fees (supposing no one else interacted with Alice's and Bob's wallets during that transaction), and the transaction will be visible with a blockchain explorer as well as their balances and history of transactions.
 
