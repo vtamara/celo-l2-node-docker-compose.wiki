@@ -15,63 +15,62 @@ Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 oper
 
 # 2. Concepts
 
-A blockchain (like Bitcoin) is a public ledger where the history of transactions/states are maintained in blocks, joining one block to the next one with cryptographic functions to ensure its validity and security.    The state includes the balance of each wallet/address and is public and available with a blockchain explorer.
+A blockchain (like Bitcoin) is a public ledger where transaction history (states) are maintained in blocks, linking one block to the next with cryptographic functions to ensure their validity and security. The state includes the balance of each wallet/address and is public and available with a blockchain explorer.
 
-In the practice this allows for example that Alice sends 5 coins from her wallet (using her private key) with balance 10 to the wallet of Bob (knowing his public key/address) with inital balance 3, and that after the transaction, all the validators will agree that the Alice wallet has 5 coins and that Bob's wallet ends with 8 coins minus transaction fees (supposing no one else interacted with Alice's and Bob's wallets during that transaction), and the transaction will be visible with a blockchain explorer as well as their balances and history of transactions.
+In practice this allows for example Alice to send 5 coins from her wallet (using her private key) with balance 10 to Bob's wallet (knowing his public key/address) with initial balance 3, and that after the transaction, all validators will agree that Alice's wallet has 5 coins and Bob's wallet ends up with 8 coins minus transaction fees (assuming no one else interacted with Alice's and Bob's wallets during that transaction), and the transaction will be visible with a blockchain explorer as well as their balances and transaction history.
 
-In Ethereum and the blockchains that work with Proof-of-Stake the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that all of them obtain the same state.  Besides as described in the {Ethereum Yellow Paper} as part of the state of Ethereum there are contracts/programs that can be called by the transactions and are executed by the EVM (Ethereum Virtual Machine) each time a new state must be calculated and that modify the state.
+In Ethereum and blockchains that work with Proof-of-Stake, the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that they all obtain the same state. In addition, as described in the {Ethereum Yellow Paper}, as part of the Ethereum state, there are contracts/programs that can be called by transactions and are executed by the EVM (Ethereum Virtual Machine) every time a new state must be calculated and that modify the state.
 
-In the practice this allows for example that Alice interacts with the contracts of Uniswap to invest part of her coins in a liquidity pool, and later that she can wihtdraw her liquidity with interest.  
+In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
-The popularity of these tools has brought slow transactions and increased transaction costs.  The op-stack is a proposal to solve these two problems, the op-stack it is an open source stack of software used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with its own governance as quasi-ethereums called L2 but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has has 2 very important components:
-* `op-geth` based on ethereum tool geth, that is the execution engine (EVM to calculate state and do consensus betweeen validators) but runs independently of Ethereum at the speed of their validatos and the prices that their governance decide.
-* `op-node`, the rollup node that does the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing information sent to L1 and sending in economical ways.
+The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems, the op-stack is an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2 but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has 2 very important components:
+* `op-geth` based on Ethereum's geth tool, which is the execution engine (EVM to calculate the state and make consensus between validators) but which runs independently of Ethereum at the speed of its validators and the prices that its governance decides.
+* `op-node`, the rollup node that makes the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing the information sent to L1 and sending it cheaply.
 
 
-# 3. Our modification to the `celo-l2-node-docker-composer` repository
+#3. Our modification to the `celo-l2-node-docker-composer` repository
 
-Out of the 8 docker components of the original `celo-l2-node-docker-compose` repository we just "de-dockerized" 3 in our branch:
+Of the 8 Docker components in the original `celo-l2-node-docker-compose` repository, we simply "undockerized" 3 in our branch:
 
-| Docker component | De-dockerized | Why |
+| Docker component | Undockerized | Why |
 |---|---|---|
-| op-geth | Yes | Execution of the L2 |
-| op-node | Yes | Roll up L1-L2 |
-| eigenda-proxy | Yes |  Proxy and cache to make faster operations |
-| healthcheck | No | Specific for Docker, not needed for testing.|
-| prometheus | No | Just for metrics, not needed for testing |
-| grafana | No | Just for metrics, not needed for testing |
-| influxdb | No | Just for metrics, not needed for testing |
-| historical-rpc-node | No | Not needed for new nodes, neither for testing |
+| op-geth | Yes | L2 execution |
+| op-node | Yes | L1 to L2 rollup |
+| eigenda-proxy | Yes | Proxy and cache for faster operations |
+| healthcheck | No | Docker-specific, not needed for testing |
+| prometheus | No | Metrics only, not needed for testing |
+| grafana | No | Metrics only, not needed for testing |
+| influxdb | No | Metrics only, not needed for testing |
+| historical-rpc-node | No | Not needed for new nodes or testing |
 
-We modified slightly the existing scripts of <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic directory and binaries locations and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
+We slightly modified the existing scripts from <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic directory and binary locations and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 
 
-# 4. Requirements and initial configuration
+# 4. Requirements and initial setup
 
-As the original repository explains the hardware requirements are:
-* 16GB+ RAM
-* 500 GB SSD (NVME Recommended)
-* 100mb/s+ Download
+As the original repo explains the hardware requirements are:
+* 16 GB+ RAM
+* 500 GB SSD (NVME recommended)
+* 100 MB/s+ Download
 
-Regarding software:
-* go 1.23, 
-* a shell (`zsh` and `bash` tested) and 
-* either some terminals  or `tmux` with several panels (to run `op-geth`, `op-node` and maybe `htop`).
+As for software:
+* go 1.23,
+* a shell (`zsh` and `bash` tested) and
+* either some terminals or `tmux` with several panels (to run `op-geth`, `op-node` and maybe `htop`).
 
-The following screenshots shows two platforms that we used to test:
+The following screenshots show two platforms we used for testing:
 
-1. Ubuntu 20.04.6 in a CodeSpace of github with 2 terminals
-    ![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
+1. Ubuntu 20.04.6 on a Github CodeSpace with 2 terminals
+![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
 
 2. OpenBSD/adJ 7.6 with `tmux`
-    ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
+![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
 
-
-Clone the branch `outside-docker` of this repository:
+Clone the `outside-docker` branch from this repository:
 
 ```
 git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-compose
-cd  celo-l2-node-docker-compose
+cd celo-l2-node-docker-compose
 ```
 
 And prepare the `.env` file:
@@ -80,7 +79,7 @@ And prepare the `.env` file:
 cp alfajores.env .env
 ```
 
-# 4. Prepare and run `op-geth`
+# 5. Prepare and run `op-geth`
 
 Run the script 
 ```
