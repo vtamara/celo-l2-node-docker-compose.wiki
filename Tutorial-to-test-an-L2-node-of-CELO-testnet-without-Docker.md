@@ -1,16 +1,16 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you.
+If you are interested in understanding more about CELO, their upcoming L2 infrastructure, and how a CELO node works, this tutorial might be for you.
 
-This tutorial will help you to test a CELO node for testnet Alfajores without Docker, note that the node you run will not be ready for production because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.
+This tutorial will help you test a CELO node with the Alfajores testnet and without Docker, keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
 
-Personally, what mobtivated me was testing a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
-* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
-* Porting the tool `just` to adJ/OpenBSD
-* Proposing 2 small Pull Requests for the upstream repository that were merged:
+Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned by:
+* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
+* Porting the `solo` tool to adJ/OpenBSD
+* Proposing 2 small pull requests for the upstream repo that got merged:
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* Studying ethereum, op-stack and eigenda-proxy.
+* Studying Ethereum, op-stack and eigenda-proxy.
 
 
 # 2. Concepts
