@@ -6,7 +6,7 @@ This tutorial will help you test a CELO node with the Alfajores testnet and with
 
 Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
-* Porting the `solo` tool to adJ/OpenBSD
+* Porting the `just` tool to adJ/OpenBSD
 * Proposing 2 small pull requests for the upstream repo that got merged:
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
