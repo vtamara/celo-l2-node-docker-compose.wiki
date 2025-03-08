@@ -10,7 +10,7 @@ Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 oper
 * Proposing 2 small pull requests for `celo-l2-node-docker` that got merged:
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
   * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* Studying Ethereum, op-stack and eigenda-proxy.
+* Studying Ethereum, op-stack, eigenda-proxy and CELO.
 
 
 # 2. Concepts
