@@ -45,7 +45,7 @@ Of the 8 Docker components in the original `celo-l2-node-docker-compose` reposit
 |---|---|---|
 | op-geth | Yes | L2 execution |
 | op-node | Yes | L1 to L2 rollup |
-| eigenda-proxy | Yes | Proxy and cache for faster operations |
+| eigenda-proxy | Yes | Data availability store of L2 |
 | healthcheck | No | Docker-specific, not needed for testing |
 | prometheus | No | Metrics only, not needed for testing |
 | grafana | No | Metrics only, not needed for testing |
