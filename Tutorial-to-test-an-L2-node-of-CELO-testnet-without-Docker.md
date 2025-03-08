@@ -19,7 +19,9 @@ A blockchain (like Bitcoin) is a public ledger where transaction history (states
 
 In practice this allows for example Alice to send 5 coins from her wallet (using her private key) with balance 10 to Bob's wallet (knowing his public key/address) with initial balance 3, and that after the transaction, all validators will agree that Alice's wallet has 5 coins and Bob's wallet ends up with 8 coins minus transaction fees (assuming no one else interacted with Alice's and Bob's wallets during that transaction), and the transaction will be visible with a blockchain explorer as well as their balances and transaction history.
 
-In Ethereum and blockchains that work with Proof-of-Stake, the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that they all obtain the same state. In addition, as described in the {Ethereum Yellow Paper}, as part of the Ethereum state, there are contracts/programs that can be called by transactions and are executed by the EVM (Ethereum Virtual Machine) every time a new state must be calculated and that modify the state.
+In Ethereum and blockchains that work with Proof-of-Stake, the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that they all obtain the same state. In addition, as described in the {Ethereum Yellow Paper}, as part of the Ethereum state, there are contracts/programs that can be called by transactions and are executed by the EVM (Ethereum Virtual Machine) every time a new state must be calculated and these programs can modify the state.  We find helpful the following diagram from {Armstrong}
+
+ 
 
 In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
@@ -233,7 +235,7 @@ This seems to correspond to sending compressed data to L1.
 
 During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
-# 8. eigenda-proxy
+# 8a. eigenda-proxy
 
  
 
@@ -246,7 +248,7 @@ We were able to syncronize with testnet and operate there with under 5GB or RAM,
 
 # 10. References
 
-* {Ethereum Yellow Paper 2025}. ETHEREUM: A SECURE DECENTRALISED GENERALISED TRANSACTION LEDGER
+* {Ethereum Yellow Paper}. ETHEREUM: A SECURE DECENTRALISED GENERALISED TRANSACTION LEDGER
 SHANGHAI VERSION efc5f9a – 2025-02-04. https://ethereum.github.io/yellowpaper/paper.pdf
-* {} Ethereum, Smart Contracts and the Optimistic
+* {Armgstrong} Ethereum, Smart Contracts and the Optimistic
 Roll-up. Matthew Armstrong. https://www.scss.tcd.ie/Donal.OMahony/bfg/202021/TCD-SCSS-FYP-2021-008.pdf
