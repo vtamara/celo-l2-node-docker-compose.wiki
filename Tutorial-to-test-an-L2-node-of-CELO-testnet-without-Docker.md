@@ -25,13 +25,16 @@ In Ethereum and blockchains that work with Proof-of-Stake, the validity of the s
 
 In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
-The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2s but connected to Ethereum called L1 to use its consesus mechanism and allowing cheaper bridging between the L1 and the L2. According to [Optimism Docs](https://docs.optimism.io/stack/rollup/overview) any blockchain based on the op-stack includes these components:
+The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2s but connected to Ethereum called L1 to use its consesus mechanism and allowing cheaper and safer bridging between the L1 and the L2. According to [Optimism Docs](https://docs.optimism.io/stack/rollup/overview) any blockchain based on the op-stack includes these components:
 * `op-geth` based on Ethereum's `geth` tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and charging the fees/gas that its governance decides.
 * `op-node`, the rollup node that sends blocks to `op-geth` and derives L2 (Celo) blocks from the L1 (Etherum).
-* The sequencer that produces and executes L2 blocks and submits users transactions to L1.
+* The sequencer that produces and executes L2 blocks and submits users transactions to L1 as blobs that are in a compressed format and directed to a non-contract address to minimize gas.
 
+According to [The EigenDA Overview](https://docs.eigenda.xyz/overview) The EigenDA Proxy sits between the sequencer and Etherum distributing the storage of the blobs crytographically among its own network of validators to reduce costs and to give faster availability of the L2's data to the L2, as the followin diagram from the same site shows.
 
-The CELO blockchain has modified `op-geth`, `op-node`, the role of the sequencer is distributed between the validators wiht a consesus protocol and uses Eigenda-Proxy. The main modifications of `op-geth` are for the ca
+![image](https://github.com/user-attachments/assets/a63fc92d-d65c-4ab9-888e-bb9b39bbf752)
+
+The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) it uses one sequencer for a consensus between validators.  The modifications of `op-geth`
 
 
 # 3. Our modification to the `celo-l2-node-docker-composer` repository
