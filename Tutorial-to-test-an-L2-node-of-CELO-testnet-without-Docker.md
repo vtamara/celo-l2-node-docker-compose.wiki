@@ -1,8 +1,8 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, their upcoming L2 infrastructure, and how a CELO node works, this tutorial might be for you.
+If you are interested in understanding more about CELO, their upcoming L2 infrastructure, and how a CELO node works on it, this tutorial might be for you.
 
-This tutorial will help you test a CELO node with the Alfajores testnet and without Docker, keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
+This tutorial will help you test a CELO node with the Alfajores testnet as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
 
 Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
@@ -34,7 +34,13 @@ According to [The EigenDA Overview](https://docs.eigenda.xyz/overview) The Eigen
 
 ![image](https://github.com/user-attachments/assets/a63fc92d-d65c-4ab9-888e-bb9b39bbf752)
 
-The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) it uses one sequencer for a consensus between validators.  The modifications of `op-geth`
+The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) it uses one sequencer but it plans to replace it in future for a consensus between validators.  
+The modifications of `op-geth` consist of changes in 122 source files allowing:
+* Token duality of CELO as native and as ERC-20 Token
+* Alternative fee currencies that are implemnnted specially in go with several modifications along the sources and also a small part as smartcontract.
+The modifications of `op-node` consist of changes to 220 source files that include:
+* Migration of old data of L1 to L2
+* Usage of alternative fee currencies
 
 
 # 3. Our modification to the `celo-l2-node-docker-composer` repository
