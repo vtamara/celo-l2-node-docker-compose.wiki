@@ -1,13 +1,41 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet without Docker.
+If you are interested in understanding more about CELO, its upcoming L2 infrastructure and how a CELO node works by doing, this tutorial might be for you. It will help you to test a CELO node for testnet Alfajores without Docker.
 
-Our experiment  just allows to test a CELO node, not to put one into production, because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.  Out of the 8 docker components of the original `celo-l2-node-docker-compose` repository we just "de-dockerized" 3:
+Our experiment  just allows to test a CELO node in Alfajores, not to put one into production, because it doesn't have metrics, neither healthcheck, neither allows to run a node with historical data.
+
+Personally, what mobtivated me was testing a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
+* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
+* Porting the tool `just` to adJ/OpenBSD
+* Proposing 2 small Pull Requests for the upstream repository that were merged:
+  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
+  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
+* Studying ethereum, op-stack and eigenda-proxy.
+
+
+# 2. Concepts
+
+A blockchain (like Bitcoin) is a public ledger where the history of transactions/states and maintained in blocks, joining one block to the next one with cryptographic functions to ensure its validity and security.    The state includes the balance of each wallet/address and is public and available with a blockchain explorer.
+
+In the practice this allows for example that Alice sends 5 coins from her wallet (using her private key) with balance 10 to the wallet of Bob (knowing his public key/address) with inital balance 3, and that after the transaction, all the validators will agree that the Alice wallet has 5 coins and that Bob's wallet ends with 8 coins minus transaction fees (supposing no one else interacted with Alice's and Bob's wallets during that transaction), and the transaction will be visible with a blockchain explorer as well as their balances and history of transactions.
+
+In Ethereum and the blockchains that work with Proof-of-Stake the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that all of them obtain the same state.  Besides as described in the {Ethereum Yellow Paper} as part of the state of Ethereum there are contracts/programs that can be called by the transactions and are executed by the EVM (Ethereum Virtual Machine) each time a new state must be calculated and that modify the state.
+
+In the practice this allows for example that Alice interacts with the contracts of Uniswap to invest part of her coins in a liquidity pool, and later that she can wihtdraw her liquidity with interest.  
+
+The popularity of these tools has brought slow transactions and increased transaction costs.  The op-stack is a proposal to solve these two problems, the op-stack it is an open source stack of software used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with its own governance as quasi-ethereums called L2 but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has has 2 very important components:
+* `op-geth` based on ethereum tool geth, that is the execution engine (EVM to calculate state and do consensus betweeen validators) but runs independently of Ethereum at the speed of their validatos and the prices that their governance decide.
+* `op-node`, the rollup node that does the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing information sent to L1 and sending in economical ways.
+
+
+# 3. Our modification to the `celo-l2-node-docker-composer` repository
+
+Out of the 8 docker components of the original `celo-l2-node-docker-compose` repository we just "de-dockerized" 3 in our branch:
 
 | Docker component | De-dockerized | Why |
 |---|---|---|
-| op-geth | Yes | Execution |
-| op-node | Yes | Consensus |
+| op-geth | Yes | Execution of the L2 |
+| op-node | Yes | Roll up L1-L2 |
 | eigenda-proxy | Yes |  Proxy and cache to make faster operations |
 | healthcheck | No | Specific for Docker, not needed for testing.|
 | prometheus | No | Just for metrics, not needed for testing |
@@ -15,15 +43,10 @@ Our experiment  just allows to test a CELO node, not to put one into production,
 | influxdb | No | Just for metrics, not needed for testing |
 | historical-rpc-node | No | Not needed for new nodes, neither for testing |
 
-Personally, what motivated me was testing a Celo node for testnet on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and some help of the Celo blockchain developers in [Discord](https://discord.gg/celo), I've advanced and learned by:
-* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repository in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch, and adding there scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
-* Port the tool `just` to adJ/OpenBSD
-* Propose 2 small Pull Requests for the upstream repository that were merged:
-  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
-  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* Study ethereum, op-stack and eigenda-proxy.
+We modified slightly the existing scripts of <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic directory and binaries locations and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 
-# 2. Requirements and initial configuration
+
+# 4. Requirements and initial configuration
 
 As the original repository explains the hardware requirements are:
 * 16GB+ RAM
@@ -57,7 +80,7 @@ And prepare the `.env` file:
 cp alfajores.env .env
 ```
 
-# 3. Prepare and run `op-geth`
+# 4. Prepare and run `op-geth`
 
 Run the script 
 ```
@@ -66,7 +89,7 @@ Run the script
 
 This script will:
 
-1. If needed clone and compiles `op-geth`  in `$CELO_PATH` (`./` by default).  The version that it runs matches the one of `docker-compose.yml` that references an image in Google Cloud, browsing that image it is possible to see the tag or commit of the source in the repository 
+1. If needed clone and compiles `op-geth`  in `$CELO_PATH` (`./` by default).  The version that it runs matches the one of `docker-compose.yml` that references an image in Google Cloud, browsing that image it is possible to see the tag or commit of the source in the repository.
 2. In `$CELO_PATH` it creates the directories needed (i.e. `chainconfig`,  `scripts`, `shared` and `geth`)
 3. Prepares the sequence of environment variables using the files `config/alfajores/op-geth.env` and  `.env` 
 4. Runs `scripts/start-op-geth.sh`  with `env` to pass the sequence of environment variables
@@ -100,21 +123,23 @@ $CELO_PATH
     `-- op-node_p2p_priv.txt
 ```
 
-And the terminal of `op-geth` will have  a lot of messages, one important that you need to see to be sure that everything is goin good is:
+And the terminal of `op-geth` will have  a lot of messages trying to synchronize with other nodes running in Alfajores, one important message that you need to see to be sure that everything is goin good is:
 ```
 ...
 INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
 ```
 
+Because 44787 is the id of the Alfajores network.
+
 
 # 4. Prepare and run `op-node`
 
-By default the op-node of the repository is configure to look for op-geth in a host called `op-geth` for that reason it is necessary to edit `/etc/hosts` and add:
+By default the `op-node` of the repository is configured to look for its `op-geth` running in a host called `op-geth` for that reason it is necessary to edit `/etc/hosts` and add:
 ```
 127.0.0.1 op-geth
 ```
 
-After that run the script
+After that, run the script
 ```
 ./scripts/prepare-and-run-op-node.sh
 ```
@@ -153,7 +178,7 @@ ulimit -l 120000
 ulimit -m 12000000
 ```
 
-After that we noticed that it required less than 5G of RAM to sync. While it syncs it will log several messages of the form:
+After that we noticed that it required less than 5G of RAM to sync with Alfaores. While it syncs it will log several messages of the form:
 ```
 INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
 ```
@@ -190,7 +215,7 @@ INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..
 ...
 ```
 
-Then it stops for a moment both and in `op-node`, and the processor usage increases slightly --possibly updating the state. And then in the log of `op-node`:
+Then it stops for a moment both and in `op-node`, and the processor usage increases slightly, possibly it calculates and updates the state. And then in the log of `op-node`:
 ```
 INFO [02-13|16:53:33.339] Optimistically queueing unsafe L2 execution payload id=e1d144..a12cd3:38528263                                                        
 ```
@@ -199,12 +224,15 @@ and right away in `op-geth` log:
 INFO [02-13|16:53:33.402] Imported new potential chain segment     number=38,528,263 hash=e1d144..a12cd3 blocks=1         txs=1         mgas=0.044  elapsed=62.403ms      mgasps=0.702  snapdiffs=2.99MiB    triediffs=1.63MiB   triedirty=3.52MiB
 INFO [02-13|16:53:33.404] Chain head was updated                   number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs"                INFO 
 ```
+That seems to show a correct calculation of the state equal to the produced by the validators.
 
 And again in `op-node`:
 ```
 INFO [02-13|16:53:33.405] Sync progress                            reason="new chain head block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583                         
 INFO [02-13|16:53:33.405] successfully processed payload           ref=e1d144..a12cd3:38528263 txs=1 
 ```
+
+That seems to correspond to sending compressed data to the L1.
 
 During this operation we notice it also uses less than 5GB of memory, and the usage of the processor is also low.
 
@@ -218,14 +246,7 @@ During this operation we notice it also uses less than 5GB of memory, and the us
 We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
 
 
-# 7. 
 
-As described in the {Ethereum Yellow Paper}, Ethereum is a protocol based on the EVM (Ethereum Virtual Machine) that executes sequentially transactions using contracts (or programs) on a state, to modify such state and produce a new one.   The state includes the balance of each wallet/address as well as the contracts that can be executed.  Each validator needs to have the current state and executes the transaction and contracts with the EVM in order to calculte the next state, all the validators have to agree on the next state.  Each state is stores as a block of bytes and the history of states is kept as a chain of blocks with cryptographic signatures that ensures their validity.
-
-In the practice this allows for example that Alice sends 5 coins from her wallet with balance 10 to the wallet of Bob with inital balance 3, and that after the transaction, all the validators will agree that the Alice wallet will have 5 coins (minus transacation fees or gas) and that Bob's wallet will have 8 coins (supposing no one else interacted with Alice's and Bob's wallets during that transaction).
-
-
-According to 
 
 # 8. References
 
