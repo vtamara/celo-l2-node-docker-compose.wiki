@@ -81,59 +81,58 @@ cp alfajores.env .env
 
 # 5. Prepare and run `op-geth`
 
-Run the script 
+Run the script
 ```
 ./scripts/prepare-and-run-op-geth.sh
 ```
 
-This script will:
+This script will do the following:
 
-1. If needed clone and compiles `op-geth`  in `$CELO_PATH` (`./` by default).  The version that it runs matches the one of `docker-compose.yml` that references an image in Google Cloud, browsing that image it is possible to see the tag or commit of the source in the repository.
-2. In `$CELO_PATH` it creates the directories needed (i.e. `chainconfig`,  `scripts`, `shared` and `geth`)
-3. Prepares the sequence of environment variables using the files `config/alfajores/op-geth.env` and  `.env` 
-4. Runs `scripts/start-op-geth.sh`  with `env` to pass the sequence of environment variables
+1. If necessary, clone and compile `op-geth` into `$CELO_PATH` (`./` by default). The version it runs matches the one in `docker-compose.yml` which references an image on Google Cloud, by browsing that image you can see the tag or commit of the source in the repository.
+2. In `$CELO_PATH` create the necessary directories (i.e. `chainconfig`, `scripts`, `shared`, and `geth`)
+3. Prepare the environment variable stream using the `config/alfajores/op-geth.env` and `.env` files
+4. Run `scripts/start-op-geth.sh` with `env` to pass the environment variable stream
 
-After this, if you used the default $CELO_PATH as `./` your directory `celo-l2-node-docker-compose` will have several new directories and files including:
+After this, if you used the default $CELO_PATH as `./` your `celo-l2-node-docker-compose` directory will have several new directories and files, including:
 
 ```
 $CELO_PATH
 ...
 |-- chainconfig
-|   |-- genesis.json
-|   `-- rollup.json
+| |-- genesis.json
+| `-- rollup.json
 ...
 |-- geth
-|   |-- geth
-|   |   |-- LOCK
-|   |   |-- chaindata
-|   |   |   |-- 000012.sst
+| |-- geth
+| | |-- LOCK
+| | |-- chaindata
+| | | |-- 000012.sst
 ...
-|   |-- geth.ipc
-|   `-- keystore
+| |-- geth.ipc
+| `-- keystore
 ...
 |-- op-geth
 ...
-|   |-- build
-|   |   |-- bin
-|   |   |   `-- geth
+| |-- build
+| | |-- bin
+| | | `-- geth
 ...
 `-- shared
-    |-- jwt.txt
-    `-- op-node_p2p_priv.txt
+|-- jwt.txt
+`-- op-node_p2p_priv.txt
 ```
 
-And the terminal of `op-geth` will have  a lot of messages trying to synchronize with other nodes running in Alfajores, one important message that you need to see to be sure that everything is goin good is:
+And the `op-geth` terminal will have a lot of messages trying to sync with other nodes running on Alfajores, one important message you should see to make sure everything is going well is:
 ```
 ...
-INFO [02-13|04:01:42.257] Chain ID:  44787 (unknown)                                                                                                            
+INFO [02-13|04:01:42.257] Chain ID: 44787 (unknown)
 ```
 
-Because 44787 is the id of the Alfajores network.
+Because 44787 is the Alfajores network ID.
 
+# 6. Prepare and run `op-node`
 
-# 4. Prepare and run `op-node`
-
-By default the `op-node` of the repository is configured to look for its `op-geth` running in a host called `op-geth` for that reason it is necessary to edit `/etc/hosts` and add:
+By default the repository`s `op-node` is configured to look for its `op-geth` running on a host called `op-geth` so it is necessary to edit `/etc/hosts` and add:
 ```
 127.0.0.1 op-geth
 ```
@@ -149,26 +148,25 @@ After that $CELO_PATH will have new directories including:
 $CELO_PATH
 ...
 |-- opnode_discovery_db
-|   |-- 000002.ldb
+| |-- 000002.ldb
 ...
 |-- opnode_peerstore_db
-|   |-- 000004.log
+| |-- 000004.log
 ...
 |-- optimism
 ...
-|   |-- op-node
+| |-- op-node
 ...
-|   |   |-- bin
-|   |   |   `-- op-node
+| | |-- bin
+| | | `-- op-node
 ...
 ```
 
-And the copious output will show that it is syncing as explained below.
+And the abundant output will show that it is synchronizing as explained below.
 
+# 7. Synchronization with testnet
 
-# 5. Syncing with testnet
-
-We noted that `op-node` doesn't require much memory but `op-geth` does, in fact, for us it stopped with an error `fatal error: out of memory` that we solve by running before `op-geth`:
+We noticed that `op-node` doesn't require much memory but `op-geth` does, in fact, for us it stopped with a `fatal error: out of memory` error that we solved by running before `op-geth`:
 
 ```sh
 ulimit -d 127000000
@@ -177,77 +175,76 @@ ulimit -l 120000
 ulimit -m 12000000
 ```
 
-After that we noticed that it required less than 5G of RAM to sync with Alfaores. While it syncs it will log several messages of the form:
+After that we noticed that it required less than 5G of RAM to sync with Alfaores. While syncing, it will log several messages of the format:
 ```
-INFO [02-13|04:09:59.807] Forkchoice requested sync to new head    number=38,482,479 hash=eb05bc..adf960
+INFO [02-13|04:09:59.807] Forkchoice requested sync with new master node number=38,482,479 hash=eb05bc..adf960
 ```
-that after some seconds will produce in the log of `op-node` a corresponding message with the same hash:
+which after a few seconds will produce in the `op-node` log a corresponding message with the same hash:
 ```
-INFO [02-13|04:09:59.804] Received signed execution payload from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
-```
-
-Less frequently in the `op-geth` log you will see percentage advanced in messages of the form:
-```
-INFO [02-13|05:06:08.481] Syncing: chain download in progress      synced=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
+INFO [02-13|04:09:59.804] Signed execution payload received from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
 ```
 
-You will need to wait more than 4 hours to see a synced percentage close to 100%:
+Less frequently, in the `op-geth` log You will see the percentage completed on messages of the format:
 ```
-INFO [02-13|11:25:01.572] Syncing: chain download in progress      synced=99.98%  chain=31.91GiB   headers=38,502,346@14.51GiB  bodies=38,500,298@10.53GiB  receipts=38,500,298@6.87GiB   eta=4.801s            
-```
-
-And then it will be fully synced and will start to produce different messages while it increases the precentage of the chain index:
-```
-INFO [02-13|11:53:58.941] Chain head was updated                   number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms  age=8m7s
-INFO [02-13|11:53:59.525] Aborting state snapshot generation       root=367bca..5d9745 in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046             slots=6,955,533            storage=536.25MiB dangling=0 elapsed=28m56.045s    eta=1h6m59.491s
-INFO [02-13|11:53:59.535] Resuming state snapshot generation       root=94f30b..647f1e in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046             slots=6,955,533            storage=536.25MiB dangling=0 elapsed=28m56.055s    eta=1h6m59.514s
-INFO [02-13|11:53:59.791] Imported new potential chain segment     number=38,509,832 hash=ceb25b..8a6bf9 blocks=1         txs=1         mgas=0.044  elapsed=626.598ms     mgasps=0.070  age=8m7s    snapdiffs=3.02KiB  triediffs=1.57MiB   triedirty=919.74KiB
-INFO [02-13|11:53:59.808] Chain head was updated                   number=38,509,832 hash=ceb25b..8a6bf9 root=53e66b..459a68 elapsed=16.101773ms   age=8m7s
-INFO [02-13|11:54:07.618] Upgrading chain index                    type=bloombits percentage=22
+INFO [02-13|05:06:08.481] Sync: Downloading chain in progress sync=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
 ```
 
-Once the chain index is completed the log of `op-node` shows that it receives several signed execution payloads like:
+You will need to wait more than 4 hours to see a sync percentage close to 100%:
 ```
-INFO [02-13|16:53:03.864] Received signed execution payload from p2p id=e1d144..a12cd3:38528263 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
-INFO [02-13|16:53:04.864] Received signed execution payload from p2p id=60e821..ca216e:38528264 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
+INFO [02-13|11:25:01.572] Sync: Downloading chain in progress sync=99.98% chain=31.91GiB headers=38,502,346@14.51GiB bodies=38,500,298@10.53GiB receipts=38,500,298@6.87GiB eta=4.801s
+```
+
+And then it will fully sync and start producing different messages while increasing the chain index percentage:
+```
+INFO [02-13|11:53:58.941] Updated chain header number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms age=8m7s
+INFO [02-13|11:53:59.525] Canceling state snapshot generation root=367bca..5d9745 in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.045s eta=1h6m59.491s
+INFO [02-13|11:53:59.535] Resuming state snapshot generation root=94f30b..647f1e in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.055s eta=1h6m59.514s
+INFO [02-13|11:53:59.791] Imported new potential chain segment number=38,509,832 hash=ceb25b..8a6bf9 blocks=1 txs=1 mgas=0.044 elapsed=626.598ms mgasps=0.070 age=8m7s snapdiffs=3.02KiB triediffs=1.57MiB triedirty=919.74KiB
+INFO [02-13|11:53:59.808] Updated chain header number=38,509,832 hash=ceb25b..8a6bf9 root=53e66b..459a68 elapsed=16.101773ms age=8m7s
+INFO [02-13|11:54:07.618] Updating chain index type=bloomits percentage=22
+```
+
+Once the chain index is complete, the `op-node` log shows it receives several signed execution payloads like:
+```
+INFO [02-13|16:53:03.864] Signed execution payload received from p2p id=e1d144..a12cd3:38528263 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
+INFO [02-13|16:53:04.864] Signed execution payload received from p2p id=60e821..ca216e:38528264 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
 INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..5831d1:38528265 peer=16Uiu2HAmAko2Kr3eAjM7tnshtEhYrxQYfKUvN2kwiygeFoBAoi8S txs=1
 ...
 ```
 
-Then it stops for a moment both and in `op-node`, and the processor usage increases slightly, possibly it calculates and updates the state. And then in the log of `op-node`:
+It then pauses for a moment on both `op-node` and `op-node`, and processor usage increases slightly, possibly calculating and updating state. And then in the `op-node` log:
 ```
-INFO [02-13|16:53:33.339] Optimistically queueing unsafe L2 execution payload id=e1d144..a12cd3:38528263                                                        
+INFO [02-13|16:53:33.339] Optimistically queuing unsafe L2 implementation payload id=e1d144..a12cd3:38528263
 ```
-and right away in `op-geth` log:
+and immediately in the `op-geth` log:
 ```
-INFO [02-13|16:53:33.402] Imported new potential chain segment     number=38,528,263 hash=e1d144..a12cd3 blocks=1         txs=1         mgas=0.044  elapsed=62.403ms      mgasps=0.702  snapdiffs=2.99MiB    triediffs=1.63MiB   triedirty=3.52MiB
-INFO [02-13|16:53:33.404] Chain head was updated                   number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs"                INFO 
+INFO [02-13|16:53:33.402] Imported new potential chain segment number=38,528,263 hash=e1d144..a12cd3 blocks=1 txs=1 mgas=0.044 elapsed=62.403ms mgasps=0.702 snapdiffs=2.99MiB triediffs=1.63MiB triedirty=3.52MiB
+INFO [02-13|16:53:33.404] Updated chain header number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs" INFO
 ```
-That seems to show a correct calculation of the state equal to the produced by the validators.
+That seems to show a correct calculation of the state equal to that produced by the validators.
 
-And again in `op-node`:
+And back in `op-node`:
 ```
-INFO [02-13|16:53:33.405] Sync progress                            reason="new chain head block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583                         
-INFO [02-13|16:53:33.405] successfully processed payload           ref=e1d144..a12cd3:38528263 txs=1 
+INFO [02-13|16:53:33.405] Sync progress reason="new chain header block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583
+INFO [02-13|16:53:33.405] Payload processed successfully ref=e1d144..a12cd3:38528263 txs=1
 ```
 
-That seems to correspond to sending compressed data to the L1.
+This seems to correspond to sending compressed data to L1.
 
-During this operation we notice it also uses less than 5GB of memory, and the usage of the processor is also low.
+During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
-
-# 6. eigenda-proxy
+# 8. eigenda-proxy
 
  
 
-# 7. Conclusions 
+# 9. Conclusions 
 
 We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
 
 
 
 
-# 8. References
+# 10. References
 
 * {Ethereum Yellow Paper 2025}. ETHEREUM: A SECURE DECENTRALISED GENERALISED TRANSACTION LEDGER
 SHANGHAI VERSION efc5f9a – 2025-02-04. https://ethereum.github.io/yellowpaper/paper.pdf
