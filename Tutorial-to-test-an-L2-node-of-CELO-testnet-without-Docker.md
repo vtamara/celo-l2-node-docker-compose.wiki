@@ -23,8 +23,8 @@ In Ethereum and blockchains that work with Proof-of-Stake, the validity of the s
 
 In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
-The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems, the op-stack is an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2 but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has 2 very important components:
-* `op-geth` based on Ethereum's geth tool, which is the execution engine (EVM to calculate the state and make consensus between validators) but which runs independently of Ethereum at the speed of its validators and the prices that its governance decides.
+The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2s but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has 2 very important components:
+* `op-geth` based on Ethereum's geth tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and the prices that its governance decides.
 * `op-node`, the rollup node that makes the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing the information sent to L1 and sending it cheaply.
 
 
