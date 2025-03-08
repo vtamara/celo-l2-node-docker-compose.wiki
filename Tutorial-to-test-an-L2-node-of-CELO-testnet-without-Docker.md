@@ -23,12 +23,15 @@ In Ethereum and blockchains that work with Proof-of-Stake, the validity of the s
 
 ![image](https://github.com/user-attachments/assets/cb68ec2d-1e83-4179-8862-9f4d04da6d61)
 
-
 In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
-The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2s but connected to Ethereum called L1. According to https://docs.optimism.io/stack/rollup/overview any blockchain based on the op-stack has 2 very important components:
-* `op-geth` based on Ethereum's geth tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and the prices that its governance decides.
-* `op-node`, the rollup node that makes the interaction between L1 (Etherum) and L2 (e.g. Celo), compressing the information sent to L1 and sending it cheaply.
+The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an open source software stack used by several blockchains (including CELO, Base, Optimism) to run their own blockchain with their own governance as quasi-ethereums called L2s but connected to Ethereum called L1 to use its consesus mechanism and allowing cheaper bridging between the L1 and the L2. According to [Optimism Docs](https://docs.optimism.io/stack/rollup/overview) any blockchain based on the op-stack includes these components:
+* `op-geth` based on Ethereum's `geth` tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and charging the fees/gas that its governance decides.
+* `op-node`, the rollup node that sends blocks to `op-geth` and derives L2 (Celo) blocks from the L1 (Etherum).
+* The sequencer that produces and executes L2 blocks and submits users transactions to L1.
+
+
+The CELO blockchain has modified `op-geth`, `op-node`, the role of the sequencer is distributed between the validators wiht a consesus protocol and uses Eigenda-Proxy. The main modifications of `op-geth` are for the ca
 
 
 # 3. Our modification to the `celo-l2-node-docker-composer` repository
@@ -236,7 +239,7 @@ This seems to correspond to sending compressed data to L1.
 
 During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
-# 8a. eigenda-proxy
+# 8. eigenda-proxy
 
  
 
