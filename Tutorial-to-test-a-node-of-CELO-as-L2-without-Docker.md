@@ -1,17 +1,8 @@
 # 1. Introduction
 
-If you are interested in understanding more about the upcoming L2 infrastructure of CELO and how a node works on it, this tutorial might be for you.
+If you want to understand more about the L2 migration of CELO and how a node works on the testnets during the period of migration from L1 to L2, this tutorial might be for you.
 
-This tutorial will help you test a CELO node with the Alfajores or Baklava as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
-
-Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned by:
-* Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
-* Porting the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
-* Proposing 2 small pull requests for `celo-l2-node-docker` that got merged:
-  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
-  * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* Studying Ethereum, op-stack, eigenda-proxy and CELO.
-
+This tutorial will help you test a CELO node with Alfajores or Baklava as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
 
 # 2. Concepts
 
@@ -34,7 +25,8 @@ According to [The EigenDA Overview](https://docs.eigenda.xyz/overview) The Eigen
 
 ![image](https://github.com/user-attachments/assets/a63fc92d-d65c-4ab9-888e-bb9b39bbf752)
 
-The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) at the moment of this writing, it uses one sequencer but it plans to replace it in future for a consensus between validators.  
+The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`. At the moment of this writing during the transition to L2, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html), the validators behave just like RPC nodes, `op-node` helps in the consesus of the validators and there is one sequencer, however the plan in the future is to implement the sequencer with a new consensus protocol between validators.
+
 The modifications of `op-geth` consist of changes in 122 source files allowing:
 * Token duality of CELO as native token and as ERC-20 Token
 * Alternative fee currencies that are implemented specially in go with several modifications along the sources and also a small part as smartcontracts.
@@ -68,7 +60,7 @@ As the original repo explains the hardware requirements are:
 * 500 GB SSD (NVME recommended)
 * 100 MB/s+ Download
 
-As for software:
+And for software:
 * go 1.23,
 * a shell (`zsh` and `bash` tested) and
 * either some terminals or `tmux` with several panels (to run `op-geth`, `op-node` and maybe `htop`).
@@ -99,7 +91,7 @@ or
 ```
 cp baklava.env .env
 ```
-according with the testnet you want to use (alfajors for contracts and baklava for validators).
+according with the testnet you want to use (alfajores for contracts and baklava for validators).
 
 # 5. Prepare and run `op-geth`
 
@@ -230,7 +222,7 @@ INFO [03-10|09:02:37.674] Inserted new L2 unsafe block (synchronous) hash=753c2e
 INFO [03-10|09:02:37.674] Sync progress                            reason="new chain head block" l2_finalized=000000..000000:0 l2_safe=000000..000000:0 l2_pending_safe=000000..000000:0 l2_unsafe=753c2e..412225:40656437 l2_backup_unsafe=000000..000000:0 l2_time=1,741,611,757
 ```
 
-Less frequently, in the `op-geth` log you will see the percentage completed on messages like:
+In the `op-geth` log you will see the percentage completed on messages like:
 ```
 INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
 ```
@@ -255,23 +247,43 @@ INFO [03-10|11:43:00.746] Sync progress                            reason="new c
 INFO [03-10|11:43:00.746] successfully processed payload           ref=8c2226..b8d887:40665562 txs=1
 ```
 
-Sometimes `op-node` will make requests to `eigenda-proxy` 
+The log of `eigenda-proxy` is less verbose,  nothing during syncronization, after `op-node` cou log some requests to `eigenda-proxy` 
 
 ```
 INFO [03-10|11:48:25.526] Expiring commitment                      comm=010000f90197f853f842a02b7e0c84dcc14b349c8809207a0ba8d48ea40b019ecba0e1d343fbe80616cb6da003a6b73146238fab56d5fd86d9e2838d31148832b5c5e09d4800708981d4857a821000cbc480213710c50121378180f9013f83026f5f21f873eba05fd1cc4a6ea3844a6d0cbb39564d4ae748b67a9fe7c1ffc75a05022b1d949b8882000182515a8334e812a09e3744a94438ed022e0f6c2c1504b6856f7928ed86ffed3db358da58fd1438d0008334e863a04b84346a406213b552f8e038e163874e877fa8350f98b26c7ddc902d439f5003b8c00e570f55425816fb92b86d814d5016b823ffcfea9056e4d8663c0bf294b725af3283f08069c4684ae48695b477ca479ad9e79891dc098d6c81442d277d3886841eac1e68fd6be9fc1ea23d1ba07aefbf309ddff348f97719edd4d39e9f7217a2ebc1360bd650b98807fc8759b3c3b36bdb3beb05fd7b1fb511e5d667023cd4ea1c69b2089569f8b8746c630ca76d551ad3c42070242a10f0b64e3ad90ec8f9d94644e5245b26882a62e868cf113b25577887b92b1ab2b469d77ba48d01cc829c820001 commInclusionBlockNumber=3,467,372 origin=3d7b4c..d8dce7:3467373 challenged=false
 ...
 INFO [03-10|11:48:49.213] getting input                            comm=010000f90197f853f842a00ee10d67d4a81fa96b37b608e4b6cca5d211aa3f7559d45937c5efe9d8f50e6fa02f04f3cf4bef3972e8f07ed26c26d730233abead512689e15b3c56d31a7dda4f821000cbc480213710c50121378180f9013f83026f7e1cf873eba0cf26c35dadc9699e08d25fb5b0fd2825857696e2b286b08a1178129d2369614282000182465a8334e908a019d28e0e5aade7f99b41a9e038daa87876b9a10cd53e4e35aa05476db3f37ebf008334e95da097980f0f59dde49db7b509ab81a7a8ad71d13eba5c95a7ae726aeec2bda6eb6eb8c09ce6c8d5715553355d4cc1a110754052b4f44f5c838c92a900cc21e299179131818a1c42946028d1f510882b054449b5680ce32f07ed4c5f174064053c022c050df49bafeae89fc73194c91eec70b99f7e5833c17d66d5cf7e648ce083e5dcc693d7dba57bcb28d770d7471f88c1375fb91567dacc06e860ebd060b23dd5bde81a284231adc5be4251053519affffaf6ed0f1cdb3cb13ec46d3eacd78aff968766f36e58a3d561f19e5c127d67027e4ade5b3a2d68a4b9cc36ff4e9d971c6829820001 status=0
 ```
-that it answers with:
+that `eigenda-proxy` answers with:
 ```
 Mar 10 11:48:49.213 INF server/handlers.go:103 Processing GET request commitment=f90197f853f842a00ee10d67d4a81fa96b37b608e4b6cca5d211aa3f7559d45937c5efe9d8f50e6fa02f04f3cf4bef3972e8f07ed26c26d730233abead512689e15b3c56d31a7dda4f821000cbc480213710c50121378180f9013f83026f7e1cf873eba0cf26c35dadc9699e08d25fb5b0fd2825857696e2b286b08a1178129d2369614282000182465a8334e908a019d28e0e5aade7f99b41a9e038daa87876b9a10cd53e4e35aa05476db3f37ebf008334e95da097980f0f59dde49db7b509ab81a7a8ad71d13eba5c95a7ae726aeec2bda6eb6eb8c09ce6c8d5715553355d4cc1a110754052b4f44f5c838c92a900cc21e299179131818a1c42946028d1f510882b054449b5680ce32f07ed4c5f174064053c022c050df49bafeae89fc73194c91eec70b99f7e5833c17d66d5cf7e648ce083e5dcc693d7dba57bcb28d770d7471f88c1375fb91567dacc06e860ebd060b23dd5bde81a284231adc5be4251053519affffaf6ed0f1cdb3cb13ec46d3eacd78aff968766f36e58a3d561f19e5c127d67027e4ade5b3a2d68a4b9cc36ff4e9d971c6829820001 commitmentMeta="{Mode:optimism_generic CertVersion:0}"    
 Mar 10 11:48:49.798 INF server/middleware.go:96 request method=GET url=/get/0x010000f90197f853f842a00ee10d67d4a81fa96b37b608e4b6cca5d211aa3f7559d45937c5efe9d8f50e6fa02f04f3cf4bef3972e8f07ed26c26d730233abead512689e15b3c56d31a7dda4f821000cbc480213710c50121378180f9013f83026f7e1cf873eba0cf26c35dadc9699e08d25fb5b0fd2825857696e2b286b08a1178129d2369614282000182465a8334e908a019d28e0e5aade7f99b41a9e038daa87876b9a10cd53e4e35aa05476db3f37ebf008334e95da097980f0f59dde49db7b509ab81a7a8ad71d13eba5c95a7ae726aeec2bda6eb6eb8c09ce6c8d5715553355d4cc1a110754052b4f44f5c838c92a900cc21e299179131818a1c42946028d1f510882b054449b5680ce32f07ed4c5f174064053c022c050df49bafeae89fc73194c91eec70b99f7e5833c17d66d5cf7e648ce083e5dcc693d7dba57bcb28d770d7471f88c1375fb91567dacc06e860ebd060b23dd5bde81a284231adc5be4251053519affffaf6ed0f1cdb3cb13ec46d3eacd78aff968766f36e58a3d561f19e5c127d67027e4ade5b3a2d68a4b9cc36ff4e9d971c6829820001 status=200 duration=585.135633ms 
 ```
-# 8. Test suite
 
-We
+# 8. Tests suites
+
+# 8.1 op-geth
+
+We run it from `op-geth` sourc directory with `gmake test`.
+
+# 8.2 op-node
+
+# 8.3 eigenda-proxy
  
 
 # 10. Conclusions 
 
-We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
+* With minimal modifications we were able to setup nodes and syncronize with Alfajores and with Baklava:
+  * Without docker
+  * On OpenBSD/adJ 7.6
+  * With less than 5GB of RAM
+  * Low usage of processor
+  * Less than 50GB (mostly in directory `geth` that should correspond to the history of states of the L2).
+* In the process we made some contributions:
+  * Modify slightly the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
+  * Port the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
+  * Propose 2 small pull requests for `celo-l2-node-docker` that got merged:
+    * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
+    * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
+* Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned more about Ethereum, op-stack, eigenda-proxy and CELO.
+
