@@ -203,7 +203,7 @@ ulimit -s 10000
 ulimit -l 120000
 ulimit -m 12000000
 ```
-In oir tests that we noticed that it required less than 5G of RAM.
+In our tests we noticed that it required less than 5G of RAM.
 
 The synchrontization requires both `op-geth` and `op-node` running and cooperating.   `op-geth` should start first but if it starts after `op-node` (or if it is stopped and restarted) they will wait for the other and continue.
 
@@ -267,19 +267,11 @@ This seems to correspond to sending compressed data to L1.
 
 During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
+# 8. Test suite
 
+We
  
 
-# 9. Conclusions 
+# 10. Conclusions 
 
 We were able to syncronize with testnet and operate there with under 5GB or RAM, the processor usage is also low, using less than 50% of half of the cores.
-
-
-
-
-# 10. References
-
-* {Ethereum Yellow Paper}. ETHEREUM: A SECURE DECENTRALISED GENERALISED TRANSACTION LEDGER
-SHANGHAI VERSION efc5f9a – 2025-02-04. 
-* {Armgstrong} Ethereum, Smart Contracts and the Optimistic
-Roll-up. Matthew Armstrong. https://www.scss.tcd.ie/Donal.OMahony/bfg/202021/TCD-SCSS-FYP-2021-008.pdf
