@@ -206,7 +206,7 @@ In our tests we noticed that it required less than 5G of RAM.
 
 The synchrontization requires both `op-geth` and `op-node` running and cooperating.   `op-geth` should start first but if it starts after `op-node` (or if it is stopped and restarted) they will wait for the other and continue.
 
-During syncronization, `op-node` will log several messages like:
+During synchronization, `op-node` will log several messages like:
 
 ```
 INFO [03-10|09:02:37.670] Received signed execution payload from p2p id=753c2e..412225:40656437 peer=16Uiu2HAmAko2Kr3eAjM7tnshtEhYrxQYfKUvN2kwiygeFoBAoi8S txs=1
@@ -251,7 +251,7 @@ INFO [03-10|11:43:00.746] Sync progress                            reason="new c
 INFO [03-10|11:43:00.746] successfully processed payload           ref=8c2226..b8d887:40665562 txs=1
 ```
 
-The log of `eigenda-proxy` is less verbose,  nothing during syncronization, after `op-node` cou log some requests to `eigenda-proxy` 
+The log of `eigenda-proxy` is less verbose,  nothing during synchronization, after `op-node` cou log some requests to `eigenda-proxy` 
 
 ```
 INFO [03-10|11:48:25.526] Expiring commitment                      comm=010000f90197f853f842a02b7e0c84dcc14b349c8809207a0ba8d48ea40b019ecba0e1d343fbe80616cb6da003a6b73146238fab56d5fd86d9e2838d31148832b5c5e09d4800708981d4857a821000cbc480213710c50121378180f9013f83026f5f21f873eba05fd1cc4a6ea3844a6d0cbb39564d4ae748b67a9fe7c1ffc75a05022b1d949b8882000182515a8334e812a09e3744a94438ed022e0f6c2c1504b6856f7928ed86ffed3db358da58fd1438d0008334e863a04b84346a406213b552f8e038e163874e877fa8350f98b26c7ddc902d439f5003b8c00e570f55425816fb92b86d814d5016b823ffcfea9056e4d8663c0bf294b725af3283f08069c4684ae48695b477ca479ad9e79891dc098d6c81442d277d3886841eac1e68fd6be9fc1ea23d1ba07aefbf309ddff348f97719edd4d39e9f7217a2ebc1360bd650b98807fc8759b3c3b36bdb3beb05fd7b1fb511e5d667023cd4ea1c69b2089569f8b8746c630ca76d551ad3c42070242a10f0b64e3ad90ec8f9d94644e5245b26882a62e868cf113b25577887b92b1ab2b469d77ba48d01cc829c820001 commInclusionBlockNumber=3,467,372 origin=3d7b4c..d8dce7:3467373 challenged=false
@@ -296,7 +296,7 @@ panic: failed to start MinIO container: create container: Cannot connect to the 
 
 # 10. Conclusions 
 
-* With minimal modifications we were able to setup nodes and syncronize with Alfajores and with Baklava:
+* With minimal modifications we were able to setup nodes and synchronize with Alfajores and with Baklava:
   * Without docker
   * On OpenBSD/adJ 7.6
   * With less than 5GB of RAM
