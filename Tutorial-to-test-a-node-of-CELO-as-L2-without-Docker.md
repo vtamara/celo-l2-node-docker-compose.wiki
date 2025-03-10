@@ -228,8 +228,9 @@ Less frequently, in the `op-geth` log you will see the percentage completed on m
 INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
 ```
 
-And then it will fully sync and start producing different messages while increasing the chain index percentage:
+And then when it syncs fully, new messages will be produced by `op-geth` while increasing the chain index percentage:
 ```
+
 INFO [02-13|11:53:58.941] Updated chain header number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms age=8m7s
 INFO [02-13|11:53:59.525] Canceling state snapshot generation root=367bca..5d9745 in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.045s eta=1h6m59.491s
 INFO [02-13|11:53:59.535] Resuming state snapshot generation root=94f30b..647f1e in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.055s eta=1h6m59.514s
@@ -240,9 +241,12 @@ INFO [02-13|11:54:07.618] Updating chain index type=bloomits percentage=22
 
 Once the chain index is complete, the `op-node` log shows it receives several signed execution payloads like:
 ```
-INFO [02-13|16:53:03.864] Signed execution payload received from p2p id=e1d144..a12cd3:38528263 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
-INFO [02-13|16:53:04.864] Signed execution payload received from p2p id=60e821..ca216e:38528264 peer=16Uiu2HAkzc9mMbR9acg9HvoRutNYQvJ7uMVg7MTdanoLNmKw9FPo txs=1
-INFO [02-13|16:53:05.763] Received signed execution payload from p2p id=95d944..5831d1:38528265 peer=16Uiu2HAmAko2Kr3eAjM7tnshtEhYrxQYfKUvN2kwiygeFoBAoi8S txs=1
+INFO [03-10|10:32:50.280] Chain head was updated                   number=40,661,850 hash=9e33c5..5044ad root=8def07..67b184 elapsed="333.611µ10:33:05 [3/63891]
+INFO [03-10|10:32:51.436] Imported new potential chain segment     number=40,661,851 hash=f91608..d6be9f blocks=1          txs=1          mgas=0.044 elapsed=6.819ms      mgasps=6.420  snapdiffs=319.80KiB triediffs=1.44MiB    triedirty=706.11KiB           
+INFO [03-10|10:32:51.438] Chain head was updated                   number=40,661,851 hash=f91608..d6be9f root=f16c7b..097f8c elapsed="498.551µs"      
+INFO [03-10|10:32:56.930] Upgrading chain index                    type=bloombits percentage=69
+INFO [03-10|10:32:57.208] Indexing transactions                    blocks=38,182,024 txs=50,229,507 tail=2,478,819  total=40,660,843 elapsed=16m52.703s
+INFO [03-10|10:33:05.028] Upgrading chain index                    type=bloombits percentage=70
 ...
 ```
 
