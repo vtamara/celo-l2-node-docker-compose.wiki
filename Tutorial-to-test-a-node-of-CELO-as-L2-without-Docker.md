@@ -238,22 +238,21 @@ INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  ch
 And then when it syncs fully, new messages with a common hash will be produced, first by `op-node`:
 
 ```
-INFO [03-10|10:37:03.654] Received signed execution payload from p2p id=06226c..b6bddf:40662103 peer=16Uiu2HAm1SZBDSugT5MMu7vBY8auDgfZFNhoDeXPLc9Me5FsAxwT txs=1
+INFO [03-10|11:42:50.894] Received signed execution payload from p2p id=8c2226..b8d887:40665562 peer=16Uiu2HAmQEdyLRSAVZDr5SqbJ1RnKmNDhtQJcEKmemrVxe4FxKwR txs=1
 ...
-INFO [03-10|10:37:22.499] Optimistically queueing unsafe L2 execution payload id=06226c..b6bddf:40662103
-...
+INFO [03-10|11:42:51.127] Optimistically queueing unsafe L2 execution payload id=8c2226..b8d887:40665562
 ```
 
 Then by `op-geth` 
 ```
-INFO [03-10|10:37:22.506] Imported new potential chain segment     number=40,662,103 hash=06226c..b6bddf blocks=1          txs=1          mgas=0.044 elapsed=5.351ms      mgasps=8.182  snapdiffs=426.37KiB triediffs=1.44MiB    triedirty=809.57KiB           
-INFO [03-10|10:37:22.507] Chain head was updated                   number=40,662,103 hash=06226c..b6bddf root=79a506..7ebc15 elapsed="237.227µs"
+INFO [03-10|11:43:00.745] Imported new potential chain segment     number=40,665,562 hash=8c2226..b8d887 blocks=1 txs=1 mgas=0.044 elapsed=4.706ms     mgasps=9.303  age=8m18s    snapdiffs=710.44KiB triediffs=1.47MiB triedirty=1.88MiB
+INFO [03-10|11:43:00.746] Chain head was updated                   number=40,665,562 hash=8c2226..b8d887 root=dde12e..723922 elapsed="235.521µs" age=8m18s
 ```
 And again by `op-node`
 ```
-INFO [03-10|10:37:22.507] Inserted new L2 unsafe block (synchronous) hash=06226c..b6bddf number=40,662,103 newpayload_time=6.995ms   fcu2_time=1.032ms     total_time=8.029ms   mgas=0.044 mgasps=5.453                                                                                                                         
-INFO [03-10|10:37:22.507] Sync progress                            reason="new chain head block" l2_finalized=3b702b..23d252:40660848 l2_safe=3b702b..23d252:40660848 l2_pending_safe=3b702b..23d252:40660848 l2_unsafe=06226c..b6bddf:40662103 l2_backup_unsafe=000000..000000:0 l2_time=1,741,617,423                         
-INFO [03-10|10:37:22.507] successfully processed payload           ref=06226c..b6bddf:40662103 txs=1
+INFO [03-10|11:43:00.746] Inserted new L2 unsafe block (synchronous) hash=8c2226..b8d887 number=40,665,562 newpayload_time=6.186ms  fcu2_time=1.046ms     total_time=7.234ms  mgas=0.044 mgasps=6.052                                                                                                                           
+INFO [03-10|11:43:00.746] Sync progress                            reason="new chain head block" l2_finalized=3b702b..23d252:40660848 l2_safe=5e8677..20b2b2:40664898 l2_pending_safe=5e8677..20b2b2:40664898 l2_unsafe=8c2226..b8d887:40665562 l2_backup_unsafe=000000..000000:0 l2_time=1,741,620,882                         
+INFO [03-10|11:43:00.746] successfully processed payload           ref=8c2226..b8d887:40665562 txs=1
 ...
 ```
 
