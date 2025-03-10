@@ -228,7 +228,8 @@ Less frequently, in the `op-geth` log you will see the percentage completed on m
 INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
 ```
 
-And then when it syncs fully, new messages will be produced by `op-geth` while increasing the chain index percentage:
+And then when it syncs fully, new messages will be produced, firrst by `op-node`:
+ by `op-geth` while increasing the chain index percentage:
 ```
 
 INFO [02-13|11:53:58.941] Updated chain header number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms age=8m7s
