@@ -224,7 +224,11 @@ INFO [03-10|09:02:37.674] Sync progress                            reason="new c
 
 In the `op-geth` log you will see the percentage completed on messages like:
 ```
-INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
+INFO [03-10|12:07:17.304] Syncing: chain download in progress      synced=5.10%  chain=1014.46MiB headers=2,118,027@763.07MiB bodies=2,076,121@51.49MiB receipts=2,076,121@199.90MiB eta=5h22m40.755s
+...
+INFO [03-10|12:07:23.016] Syncing: state download in progress      synced=85.02% state=4.48GiB    accounts=4,338,603@162.72MiB slots=17,019,849@3.60GiB  codes=87590@740.34MiB eta=3m0.488s
+...
+INFO [03-10|12:07:24.668] Syncing beacon headers                   downloaded=40,775,977 left=2,090,097  eta=3m9.168s
 ```
 
 And then when it syncs fully, new messages with a common hash will be produced, first by `op-node`:
