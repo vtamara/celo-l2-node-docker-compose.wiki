@@ -1,8 +1,8 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, their upcoming L2 infrastructure and how a CELO node works on it, this tutorial might be for you.
+If you are interested in understanding more about the upcoming L2 infrastructure of CELO and how a node works on it, this tutorial might be for you.
 
-This tutorial will help you test a CELO node with the Alfajores testnet as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
+This tutorial will help you test a CELO node with the Alfajores or Baklava as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
 
 Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned by:
 * Slightly modifying the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
@@ -88,11 +88,18 @@ git clone --branch outside-docker git@github.com:vtamara/celo-l2-node-docker-com
 cd celo-l2-node-docker-compose
 ```
 
-And prepare the `.env` file:
+And prepare the `.env` file either with:
 
 ```
 cp alfajores.env .env
 ```
+
+or
+
+```
+cp baklava.env .env
+```
+according with the testnet you want to use (alfajors for contracts and baklava for validators).
 
 # 5. Prepare and run `op-geth`
 
@@ -228,49 +235,27 @@ Less frequently, in the `op-geth` log you will see the percentage completed on m
 INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
 ```
 
-And then when it syncs fully, new messages will be produced, firrst by `op-node`:
- by `op-geth` while increasing the chain index percentage:
-```
+And then when it syncs fully, new messages with a common hash will be produced, first by `op-node`:
 
-INFO [02-13|11:53:58.941] Updated chain header number=38,509,831 hash=d89341..c0fcd0 root=66d7f9..465629 elapsed=131.916883ms age=8m7s
-INFO [02-13|11:53:59.525] Canceling state snapshot generation root=367bca..5d9745 in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.045s eta=1h6m59.491s
-INFO [02-13|11:53:59.535] Resuming state snapshot generation root=94f30b..647f1e in=4d37a9..0e0a70 at=c4d3dc..2aca74 accounts=257,046 slots=6,955,533 storage=536.25MiB dangling=0 elapsed=28m56.055s eta=1h6m59.514s
-INFO [02-13|11:53:59.791] Imported new potential chain segment number=38,509,832 hash=ceb25b..8a6bf9 blocks=1 txs=1 mgas=0.044 elapsed=626.598ms mgasps=0.070 age=8m7s snapdiffs=3.02KiB triediffs=1.57MiB triedirty=919.74KiB
-INFO [02-13|11:53:59.808] Updated chain header number=38,509,832 hash=ceb25b..8a6bf9 root=53e66b..459a68 elapsed=16.101773ms age=8m7s
-INFO [02-13|11:54:07.618] Updating chain index type=bloomits percentage=22
 ```
-
-Once the chain index is complete, the `op-node` log shows it receives several signed execution payloads like:
-```
-INFO [03-10|10:32:50.280] Chain head was updated                   number=40,661,850 hash=9e33c5..5044ad root=8def07..67b184 elapsed="333.611µ10:33:05 [3/63891]
-INFO [03-10|10:32:51.436] Imported new potential chain segment     number=40,661,851 hash=f91608..d6be9f blocks=1          txs=1          mgas=0.044 elapsed=6.819ms      mgasps=6.420  snapdiffs=319.80KiB triediffs=1.44MiB    triedirty=706.11KiB           
-INFO [03-10|10:32:51.438] Chain head was updated                   number=40,661,851 hash=f91608..d6be9f root=f16c7b..097f8c elapsed="498.551µs"      
-INFO [03-10|10:32:56.930] Upgrading chain index                    type=bloombits percentage=69
-INFO [03-10|10:32:57.208] Indexing transactions                    blocks=38,182,024 txs=50,229,507 tail=2,478,819  total=40,660,843 elapsed=16m52.703s
-INFO [03-10|10:33:05.028] Upgrading chain index                    type=bloombits percentage=70
+INFO [03-10|10:37:03.654] Received signed execution payload from p2p id=06226c..b6bddf:40662103 peer=16Uiu2HAm1SZBDSugT5MMu7vBY8auDgfZFNhoDeXPLc9Me5FsAxwT txs=1
+...
+INFO [03-10|10:37:22.499] Optimistically queueing unsafe L2 execution payload id=06226c..b6bddf:40662103
 ...
 ```
 
-It then pauses for a moment on both `op-node` and `op-node`, and processor usage increases slightly, possibly calculating and updating state. And then in the `op-node` log:
+Then by `op-geth` 
 ```
-INFO [02-13|16:53:33.339] Optimistically queuing unsafe L2 implementation payload id=e1d144..a12cd3:38528263
+INFO [03-10|10:37:22.506] Imported new potential chain segment     number=40,662,103 hash=06226c..b6bddf blocks=1          txs=1          mgas=0.044 elapsed=5.351ms      mgasps=8.182  snapdiffs=426.37KiB triediffs=1.44MiB    triedirty=809.57KiB           
+INFO [03-10|10:37:22.507] Chain head was updated                   number=40,662,103 hash=06226c..b6bddf root=79a506..7ebc15 elapsed="237.227µs"
 ```
-and immediately in the `op-geth` log:
+And again by `op-node`
 ```
-INFO [02-13|16:53:33.402] Imported new potential chain segment number=38,528,263 hash=e1d144..a12cd3 blocks=1 txs=1 mgas=0.044 elapsed=62.403ms mgasps=0.702 snapdiffs=2.99MiB triediffs=1.63MiB triedirty=3.52MiB
-INFO [02-13|16:53:33.404] Updated chain header number=38,528,263 hash=e1d144..a12cd3 root=2a5729..4e2b6d elapsed="581.812µs" INFO
+INFO [03-10|10:37:22.507] Inserted new L2 unsafe block (synchronous) hash=06226c..b6bddf number=40,662,103 newpayload_time=6.995ms   fcu2_time=1.032ms     total_time=8.029ms   mgas=0.044 mgasps=5.453                                                                                                                         
+INFO [03-10|10:37:22.507] Sync progress                            reason="new chain head block" l2_finalized=3b702b..23d252:40660848 l2_safe=3b702b..23d252:40660848 l2_pending_safe=3b702b..23d252:40660848 l2_unsafe=06226c..b6bddf:40662103 l2_backup_unsafe=000000..000000:0 l2_time=1,741,617,423                         
+INFO [03-10|10:37:22.507] successfully processed payload           ref=06226c..b6bddf:40662103 txs=1
+...
 ```
-That seems to show a correct calculation of the state equal to that produced by the validators.
-
-And back in `op-node`:
-```
-INFO [02-13|16:53:33.405] Sync progress reason="new chain header block" l2_finalized=22bdcc..958043:38508600 l2_safe=22bdcc..958043:38508600 l2_pending_safe=22bdcc..958043:38508600 l2_unsafe=e1d144..a12cd3:38528263 l2_backup_unsafe=000000..000000:0 l2_time=1,739,483,583
-INFO [02-13|16:53:33.405] Payload processed successfully ref=e1d144..a12cd3:38528263 txs=1
-```
-
-This seems to correspond to sending compressed data to L1.
-
-During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
 # 8. Test suite
 
