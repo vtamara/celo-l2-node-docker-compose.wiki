@@ -268,11 +268,30 @@ Mar 10 11:48:49.798 INF server/middleware.go:96 request method=GET url=/get/0x01
 
 # 8.1 op-geth
 
-We run it from `op-geth` sourc directory with `gmake test`.
+We run it from `op-geth` source directory with `gmake test`. All the tests of 117 passed, and the following 9 failed:
+```
+--- FAIL: TestWalletImportBadPassword (0.15s)
+--- FAIL: TestAccountNewBadRepeat (0.26s)
+--- FAIL: TestUnlockFlagAmbiguousWrongPassword (0.51s)
+--- FAIL: TestUnlockFlagPasswordFileWrongPassword (0.33s)
+--- FAIL: TestUnlockFlagWrongPassword (0.51s)
+--- FAIL: TestAccountImport (0.00s)
+--- FAIL: TestCustomBackend (3.00s)
+--- FAIL: TestIncompleteStateSync (0.31s)
+--- FAIL: TestExecutionSpecState (1.31s)
+```
+
 
 # 8.2 op-node
+We run it from `optimism/op-node` source directory with `/usr/local/bin/just test`. 1299 tests passed.
 
 # 8.3 eigenda-proxy
+We run it from `eigenda-proxy` source directory with `gmake test`. The tests of 6 files pass.
+
+One test couldn't run because it requires docker:
+```
+panic: failed to start MinIO container: create container: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+```
  
 
 # 10. Conclusions 
