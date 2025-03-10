@@ -1,6 +1,6 @@
 # 1. Introduction
 
-If you are interested in understanding more about CELO, their upcoming L2 infrastructure, and how a CELO node works on it, this tutorial might be for you.
+If you are interested in understanding more about CELO, their upcoming L2 infrastructure and how a CELO node works on it, this tutorial might be for you.
 
 This tutorial will help you test a CELO node with the Alfajores testnet as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
 
@@ -19,14 +19,14 @@ A blockchain (like Bitcoin) is a public ledger where transaction history (states
 
 In practice this allows for example Alice to send 5 coins from her wallet (using her private key) with balance 10 to Bob's wallet (knowing his public key/address) with initial balance 3, and that after the transaction, it will be verifiable that Alice's wallet ends up with 5 coins and Bob's wallet ends up with 8 coins minus transaction fees (assuming no one else interacted with Alice's and Bob's wallets), and the transaction will be visible with a blockchain explorer as well as their balances and transaction history.
 
-In Ethereum and blockchains that work with Proof-of-Stake, the validity of the sequence of blocks and transactions is certified by several validators/computers that execute the transactions independently to ensure that they all obtain the same state. In addition, as described in the [Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf), as part of the Ethereum state, there are contracts/programs that can be called by transactions and are executed by the EVM (Ethereum Virtual Machine) every time a new state must be calculated and these programs can modify the state.  We find helpful the following diagram from [Armstrong](https://www.scss.tcd.ie/Donal.OMahony/bfg/202021/TCD-SCSS-FYP-2021-008.pdf)
+In Ethereum and blockchains that work with Proof-of-Stake, the validity of the sequence of blocks and transactions is certified by several validators/computers that execute each transaction independently to ensure that they all obtain the same state. In addition, as described in the [Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf), as part of the Ethereum state, there are contracts/programs that can be called by transactions and are executed by the EVM (Ethereum Virtual Machine) every time a new state must be calculated and these programs can modify the state.  We find helpful the following diagram from [Armstrong](https://www.scss.tcd.ie/Donal.OMahony/bfg/202021/TCD-SCSS-FYP-2021-008.pdf)
 
 ![image](https://github.com/user-attachments/assets/cb68ec2d-1e83-4179-8862-9f4d04da6d61)
 
 In practice, this allows Alice, for example, to interact with Uniswap contracts to invest part of her coins in a liquidity pool, and then to be able to withdraw her liquidity with interest.
 
-The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems as an optimistic rollup protocol, and an open source software stack used by several blockchains (including CELO, Base, Optimism among others) to run their own blockchain with their own governance as quasi-ethereums (called L2s) but connected to Ethereum (called L1) to use its consesus mechanism and allowing cheaper and safer bridging between the L1 and the L2. According to [Optimism Docs](https://docs.optimism.io/stack/rollup/overview) any blockchain based on the op-stack includes these components:
-* `op-geth` based on Ethereum's `geth` tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and charging the fees/gas that its governance decides.
+The popularity of these tools has brought slow transactions and increased transaction costs. The op-stack is a proposal to solve these two problems with an optimistic rollup protocol and an open source software stack used by several blockchains (including CELO, Base, Optimism among others) to run their own blockchain with their own governance as quasi-ethereums (called L2s) but connected to Ethereum (called L1) to use its consesus mechanism and allowing cheaper and safer bridging between the L1 and the L2. According to [Optimism Docs](https://docs.optimism.io/stack/rollup/overview) any blockchain based on the op-stack includes these components:
+* `op-geth` based on Ethereum's `geth` tool, which is the execution engine (EVM to calculate the state and make consensus between validators of the L2) but which runs independently of Ethereum at the speed of its validators and for exampl charging the fees/gas that its governance decides.
 * `op-node`, the rollup node that sends blocks to `op-geth` and derives L2 (Celo) blocks from the L1 (Etherum).
 * The sequencer that produces and executes L2 blocks and submits users transactions to L1 as blobs that are in a compressed format and directed to a non-contract address to minimize gas.
 
@@ -34,10 +34,10 @@ According to [The EigenDA Overview](https://docs.eigenda.xyz/overview) The Eigen
 
 ![image](https://github.com/user-attachments/assets/a63fc92d-d65c-4ab9-888e-bb9b39bbf752)
 
-The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) it uses one sequencer but it plans to replace it in future for a consensus between validators.  
+The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a modified `op-node`, as described at [Overview of CELO L1 to Ethereum L2](https://docs.celo.org/cel2.html) at the moment of this writing, it uses one sequencer but it plans to replace it in future for a consensus between validators.  
 The modifications of `op-geth` consist of changes in 122 source files allowing:
-* Token duality of CELO as native and as ERC-20 Token
-* Alternative fee currencies that are implemnnted specially in go with several modifications along the sources and also a small part as smartcontract.
+* Token duality of CELO as native token and as ERC-20 Token
+* Alternative fee currencies that are implemented specially in go with several modifications along the sources and also a small part as smartcontracts.
 The modifications of `op-node` consist of changes to 220 source files that include:
 * Migration of old data of L1 to L2
 * Usage of alternative fee currencies
@@ -58,7 +58,7 @@ Of the 8 Docker components in the original `celo-l2-node-docker-compose` reposit
 | influxdb | No | Metrics only, not needed for testing |
 | historical-rpc-node | No | Not needed for new nodes or testing |
 
-We slightly modified the existing scripts from <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic directory and binary locations and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
+We slightly modified the existing scripts from <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic main directory, binaries locations and host names and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 
 
 # 4. Requirements and initial setup
@@ -147,12 +147,7 @@ Because 44787 is the Alfajores network ID.
 
 # 6. Prepare and run `op-node`
 
-By default the repository`s `op-node` is configured to look for its `op-geth` running on a host called `op-geth` so it is necessary to edit `/etc/hosts` and add:
-```
-127.0.0.1 op-geth
-```
-
-After that, run the script
+Run the script
 ```
 ./scripts/prepare-and-run-op-node.sh
 ```
@@ -177,9 +172,28 @@ $CELO_PATH
 ...
 ```
 
-And the abundant output will show that it is synchronizing as explained below.
+And the abundant output will show that it is synchronizing.
 
-# 7. Synchronization with testnet
+# 7. Prepare and run `eigenda-proxy`
+
+Run the script
+```
+./scripts/prepare-and-run-eigenda-proxy.sh
+```
+
+After $CELO_PATH will have new directories and files:
+
+```
+$CELO_PATH
+...
+|-- eigenda-data
+|-- eigenda-proxy
+...
+| | |-- bin
+| | | `-- eigenda-proxxy
+```
+
+# 8. Synchronization with testnet
 
 We noticed that `op-node` doesn't require much memory but `op-geth` does, in fact, for us it stopped with a `fatal error: out of memory` error that we solved by running before `op-geth`:
 
@@ -189,24 +203,29 @@ ulimit -s 10000
 ulimit -l 120000
 ulimit -m 12000000
 ```
+In oir tests that we noticed that it required less than 5G of RAM.
 
-After that we noticed that it required less than 5G of RAM to sync with Alfaores. While syncing, it will log several messages of the format:
+The synchrontization requires both `op-geth` and `op-node` running and cooperating.   `op-geth` should start first but if it starts after `op-node` (or if it is stopped and restarted) they will wait for the other and continue.
+
+During syncronization, `op-node` will log several messages like:
+
 ```
-INFO [02-13|04:09:59.807] Forkchoice requested sync with new master node number=38,482,479 hash=eb05bc..adf960
+INFO [03-10|09:02:37.670] Received signed execution payload from p2p id=753c2e..412225:40656437 peer=16Uiu2HAmAko2Kr3eAjM7tnshtEhYrxQYfKUvN2kwiygeFoBAoi8S txs=1
+INFO [03-10|09:02:37.670] Optimistically inserting unsafe L2 execution payload to drive EL sync id=753c2e..412225:40656437                                      
 ```
-which after a few seconds will produce in the `op-node` log a corresponding message with the same hash:
+followed by `op-geth` message with the same hash:
 ```
-INFO [02-13|04:09:59.804] Signed execution payload received from p2p id=eb05bc..adf960:38482479 peer=16Uiu2HAkxBPYJ8jA45Ys6X7B7qS1bvGuqphJLvcwAnoxrkSrQ372 txs=2
+INFO [03-10|09:02:37.673] Forkchoice requested sync to new head    number=40,656,437 hash=753c2e..412225
+```
+and then again by `op-node` with the same hash:
+```
+INFO [03-10|09:02:37.674] Inserted new L2 unsafe block (synchronous) hash=753c2e..412225 number=40,656,437 newpayload_time=2.692ms   fcu2_time=1.053ms     total_time=3.746ms   mgas=0.044 mgasps=11.684                                                                                                                        
+INFO [03-10|09:02:37.674] Sync progress                            reason="new chain head block" l2_finalized=000000..000000:0 l2_safe=000000..000000:0 l2_pending_safe=000000..000000:0 l2_unsafe=753c2e..412225:40656437 l2_backup_unsafe=000000..000000:0 l2_time=1,741,611,757
 ```
 
-Less frequently, in the `op-geth` log You will see the percentage completed on messages of the format:
+Less frequently, in the `op-geth` log you will see the percentage completed on messages like:
 ```
-INFO [02-13|05:06:08.481] Sync: Downloading chain in progress sync=0.23% chain=40.45MiB headers=126,130@31.57MiB bodies=86951@1.46MiB receipts=86951@7.41MiB eta=43h23m3.208s
-```
-
-You will need to wait more than 4 hours to see a sync percentage close to 100%:
-```
-INFO [02-13|11:25:01.572] Sync: Downloading chain in progress sync=99.98% chain=31.91GiB headers=38,502,346@14.51GiB bodies=38,500,298@10.53GiB receipts=38,500,298@6.87GiB eta=4.801s
+INFO [03-10|08:58:34.153] Syncing: chain download in progress  synced=48.67%  chain=16.69GiB headers=19,822,546@7.57GiB bodies=19,789,394@4.92GiB receipts=19,789,394@4.20GiB eta=1h38m15.329s
 ```
 
 And then it will fully sync and start producing different messages while increasing the chain index percentage:
@@ -248,7 +267,6 @@ This seems to correspond to sending compressed data to L1.
 
 During this operation we noticed that it also uses less than 5 GB of memory and the processor usage is also low.
 
-# 8. eigenda-proxy
 
  
 
