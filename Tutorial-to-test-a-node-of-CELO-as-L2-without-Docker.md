@@ -266,9 +266,9 @@ Mar 10 11:48:49.798 INF server/middleware.go:96 request method=GET url=/get/0x01
 
 # 9. Tests suites
 
-# 9.1 op-geth
+## 9.1 op-geth
 
-We run it from `op-geth` source directory with `gmake test`. All the tests of 117 passed, and the following 9 failed:
+We run it from `op-geth` source directory with `gmake test`. All the tests of 117 files passed, but the following 9 failed:
 ```
 --- FAIL: TestWalletImportBadPassword (0.15s)
 --- FAIL: TestAccountNewBadRepeat (0.26s)
@@ -281,18 +281,38 @@ We run it from `op-geth` source directory with `gmake test`. All the tests of 11
 --- FAIL: TestExecutionSpecState (1.31s)
 ```
 
+To compare with optimism `op-geth` and with ethereum we also run their test suit.
 
-# 9.2 op-node
+With `op-geth` of optimism-ethereum the tests of 121 files pass, and the following 5 fail:
+
+```
+--- FAIL: TestWalletImportBadPassword (0.18s)
+--- FAIL: TestAccountNewBadRepeat (0.17s)
+--- FAIL: TestAccountImport (0.00s)
+--- FAIL: TestCustomBackend (1.75s)
+--- FAIL: TestIncompleteStateSync (0.23s
+```
+
+With `go-ethereum` of ethereum all the tests of 117 files pass, but the following 6 fail:
+```
+--- FAIL: TestAccountNewBadRepeat (0.14s)
+--- FAIL: TestWalletImportBadPassword (0.11s)
+--- FAIL: TestAccountImport (0.00s)
+--- FAIL: TestCustomBackend (1.86s)
+--- FAIL: TestIncompleteStateSync (0.27s)
+--- FAIL: TestSimulatedBeaconSendWithdrawals (12.04s)
+```
+
+## 9.2 op-node
 We run it from `optimism/op-node` source directory with `/usr/local/bin/just test`. 1299 tests passed.
 
-# 9.3 eigenda-proxy
+## 9.3 eigenda-proxy
 We run it from `eigenda-proxy` source directory with `gmake test`. The tests of 6 files pass.
 
 One test couldn't run because it requires docker:
 ```
 panic: failed to start MinIO container: create container: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 ```
- 
 
 # 10. Conclusions 
 
