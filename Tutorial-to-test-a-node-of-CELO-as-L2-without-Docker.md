@@ -2,7 +2,7 @@
 
 If you want to understand more about the L2 migration of CELO and how a node works on the testnets during the period of migration from L1 to L2, this tutorial might be for you.
 
-This tutorial will help you test a CELO node with Alfajores or Baklava as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no ability to run a node with historical data.
+This tutorial will help you test a CELO node with Alfajores or Baklava as L2, Holesky as L1 and without Docker. Keep in mind that the node you run will not be production ready because it has no metrics, no health check, and no historical data.
 
 # 2. Concepts
 
@@ -283,25 +283,25 @@ We run it from `op-geth` source directory with `gmake test`. All the tests of 11
 
 To compare with optimism `op-geth` and with ethereum we also run their test suit.
 
-With `op-geth` of optimism-ethereum the tests of 121 files pass, and the following 5 fail:
+* With `op-geth` of optimism-ethereum the tests of 121 files pass, and the following 5 fail:
+    ```
+    --- FAIL: TestWalletImportBadPassword (0.18s)
+    --- FAIL: TestAccountNewBadRepeat (0.17s)
+    --- FAIL: TestAccountImport (0.00s)
+    --- FAIL: TestCustomBackend (1.75s)
+    --- FAIL: TestIncompleteStateSync (0.23s
+    ```
+* With `go-ethereum` of ethereum all the tests of 117 files pass, but the following 6 fail:
+    ```
+    --- FAIL: TestAccountNewBadRepeat (0.14s)
+    --- FAIL: TestWalletImportBadPassword (0.11s)
+    --- FAIL: TestAccountImport (0.00s)
+    --- FAIL: TestCustomBackend (1.86s)
+    --- FAIL: TestIncompleteStateSync (0.27s)
+    --- FAIL: TestSimulatedBeaconSendWithdrawals (12.04s)
+    ```
 
-```
---- FAIL: TestWalletImportBadPassword (0.18s)
---- FAIL: TestAccountNewBadRepeat (0.17s)
---- FAIL: TestAccountImport (0.00s)
---- FAIL: TestCustomBackend (1.75s)
---- FAIL: TestIncompleteStateSync (0.23s
-```
-
-With `go-ethereum` of ethereum all the tests of 117 files pass, but the following 6 fail:
-```
---- FAIL: TestAccountNewBadRepeat (0.14s)
---- FAIL: TestWalletImportBadPassword (0.11s)
---- FAIL: TestAccountImport (0.00s)
---- FAIL: TestCustomBackend (1.86s)
---- FAIL: TestIncompleteStateSync (0.27s)
---- FAIL: TestSimulatedBeaconSendWithdrawals (12.04s)
-```
+We already reported in go-ethereum (see [go-etherum#30961](https://github.com/ethereum/go-ethereum/issues/30961)) and we are helping to solve.
 
 ## 9.2 op-node
 We run it from `optimism/op-node` source directory with `/usr/local/bin/just test`. 1299 tests passed.
