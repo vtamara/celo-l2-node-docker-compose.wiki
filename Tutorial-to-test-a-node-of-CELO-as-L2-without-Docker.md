@@ -264,34 +264,33 @@ Mar 10 11:48:49.213 INF server/handlers.go:103 Processing GET request commitment
 Mar 10 11:48:49.798 INF server/middleware.go:96 request method=GET url=/get/0x010000f90197f853f842a00ee10d67d4a81fa96b37b608e4b6cca5d211aa3f7559d45937c5efe9d8f50e6fa02f04f3cf4bef3972e8f07ed26c26d730233abead512689e15b3c56d31a7dda4f821000cbc480213710c50121378180f9013f83026f7e1cf873eba0cf26c35dadc9699e08d25fb5b0fd2825857696e2b286b08a1178129d2369614282000182465a8334e908a019d28e0e5aade7f99b41a9e038daa87876b9a10cd53e4e35aa05476db3f37ebf008334e95da097980f0f59dde49db7b509ab81a7a8ad71d13eba5c95a7ae726aeec2bda6eb6eb8c09ce6c8d5715553355d4cc1a110754052b4f44f5c838c92a900cc21e299179131818a1c42946028d1f510882b054449b5680ce32f07ed4c5f174064053c022c050df49bafeae89fc73194c91eec70b99f7e5833c17d66d5cf7e648ce083e5dcc693d7dba57bcb28d770d7471f88c1375fb91567dacc06e860ebd060b23dd5bde81a284231adc5be4251053519affffaf6ed0f1cdb3cb13ec46d3eacd78aff968766f36e58a3d561f19e5c127d67027e4ade5b3a2d68a4b9cc36ff4e9d971c6829820001 status=200 duration=585.135633ms 
 ```
 
-# 9. Tests suites
+# 9. Regression Tests
 
 ## 9.1 op-geth
 
-We run it from `op-geth` source directory with `gmake test`. All the tests of 117 files passed, but the following 9 failed:
+We run them from the `op-geth` source directory with `gmake test`. All 117 file tests passed, except for the following 9:
 ```
---- FAIL: TestWalletImportBadPassword (0.15s)
---- FAIL: TestAccountNewBadRepeat (0.26s)
---- FAIL: TestUnlockFlagAmbiguousWrongPassword (0.51s)
---- FAIL: TestUnlockFlagPasswordFileWrongPassword (0.33s)
---- FAIL: TestUnlockFlagWrongPassword (0.51s)
---- FAIL: TestAccountImport (0.00s)
---- FAIL: TestCustomBackend (3.00s)
---- FAIL: TestIncompleteStateSync (0.31s)
---- FAIL: TestExecutionSpecState (1.31s)
+--- FAIL: TestWalletImportBadPassword (0.15 s)
+--- FAIL: TestAccountNewBadRepeat (0.26 s)
+--- FAIL: TestUnlockFlagAmbiguousWrongPassword (0.51 s)
+--- FAIL: TestUnlockFlagPasswordFileWrongPassword (0.33 s)
+--- FAIL: TestUnlockFlagWrongPassword (0.51 s)
+--- FAIL: TestAccountImport (0.00 s)
+--- FAIL: TestCustomBackend (3.00 s)
+--- FAIL: TestIncompleteStateSync (0.31 s)
+--- FAIL: TestExecutionSpecState (1.31 s)
 ```
 
-To compare with optimism `op-geth` and with ethereum we also run their test suit.
-
-* With `op-geth` of optimism-ethereum the tests of 121 files pass, and the following 5 fail:
+We also compared by running the `eth-optimism/op-geth` and `ethereum/go-etehereum` tests:
+* With `eth-optimism/op-geth`, all 121 file tests pass, but the following 5 fail:
     ```
-    --- FAIL: TestWalletImportBadPassword (0.18s)
-    --- FAIL: TestAccountNewBadRepeat (0.17s)
-    --- FAIL: TestAccountImport (0.00s)
-    --- FAIL: TestCustomBackend (1.75s)
-    --- FAIL: TestIncompleteStateSync (0.23s
+    --- FAIL: TestWalletImportBadPassword (0.18 s)
+    --- FAIL: TestAccountNewBadRepeat (0.17 s)
+    --- FAIL: TestAccountImport (0.00 s)
+    --- FAIL: TestCustomBackend (1.75 s)
+    --- FAIL: TestIncompleteStateSync (0.23 s)
     ```
-* With `go-ethereum` of ethereum all the tests of 117 files pass, but the following 6 fail:
+* With `ethereum/go-ethereum`, all 117 file tests pass, but the following 6 fail:
     ```
     --- FAIL: TestAccountNewBadRepeat (0.14s)
     --- FAIL: TestWalletImportBadPassword (0.11s)
@@ -301,20 +300,20 @@ To compare with optimism `op-geth` and with ethereum we also run their test suit
     --- FAIL: TestSimulatedBeaconSendWithdrawals (12.04s)
     ```
 
-We already reported in go-ethereum (see [go-etherum#30961](https://github.com/ethereum/go-ethereum/issues/30961)) and we are helping to solve.
+We already reported it in [go-etherum#30961](https://github.com/ethereum/go-ethereum/issues/30961) and are helping to resolve it.
 
 ## 9.2 op-node
-We run it from `optimism/op-node` source directory with `/usr/local/bin/just test`. 1299 tests passed.
+
+We ran it from the `optimism/op-node` source directory with `/usr/local/bin/just test`. 1299 tests passed.
 
 ## 9.3 eigenda-proxy
-We run it from `eigenda-proxy` source directory with `gmake test`. The tests of 6 files pass.
 
-One test couldn't run because it requires docker:
+We ran it from the `eigenda-proxy` source directory with `gmake test`. All the tests in six files passed, except for one that failed because it requires Docker:
 ```
-panic: failed to start MinIO container: create container: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+panic: failed to start MinIO container: create container: unable to connect to Docker daemon at unix:///var/run/docker.sock. Is the Docker daemon running?
 ```
 
-#10. Conclusions
+# 10. Conclusions
 
 * We hope that, like us, you've learned a little more about CELO's new Ethereum-based L2 infrastructure, op-stack, eigenda-proxy, and CELO's unique modifications.
 * Thankfully, with minimal modifications and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo) (particularly karlb and palango), we were able to test nodes and sync with the Alfajores and Baklava L2s:
