@@ -322,8 +322,7 @@ panic: failed to start MinIO container: create container: unable to connect to D
   * With less than 5GB of RAM
   * With low CPU usage
   * With less than 50GB (mostly in the `geth` directory, which should correspond to the L2 state history).
-  ![image](https://github.com/user-attachments/assets/309d201d-3aa5-44b6-89c9-d071ad9d42c7)
-
+    ![image](https://github.com/user-attachments/assets/6c6210a0-f7bf-4b85-bbd6-6b493b3ab2e5)
 * In the process, we made some contributions:
   * We ported the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
   * We slightly modified the <https://github.com/celo-org/celo-l2-node-docker-compose> repository on my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch to run without Docker.
