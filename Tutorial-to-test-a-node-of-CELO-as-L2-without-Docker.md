@@ -315,8 +315,8 @@ panic: failed to start MinIO container: create container: unable to connect to D
 
 # 10. Conclusions
 
-* We hope that, like us, you've learned a little more about CELO's new Ethereum-based L2 infrastructure, op-stack, eigenda-proxy, and CELO's unique modifications.
-* Thankfully, with minimal modifications and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo) (particularly karlb and palango), we were able to test nodes and sync with the Alfajores and Baklava L2s:
+* We hope that, like us, you've learned a little more about CELO's new L2 infrastructure, based on Ethereum,  op-stack, eigenda-proxy, and CELO's unique modifications.
+* Thanks to God, with minimal modifications and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo) (particularly karlb and palango), we were able to test nodes and sync with the Alfajores and Baklava L2s:
   * Without Docker
   * On OpenBSD/adJ 7.6
   * With less than 5GB of RAM
