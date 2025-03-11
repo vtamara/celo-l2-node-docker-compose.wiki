@@ -316,17 +316,18 @@ panic: failed to start MinIO container: create container: Cannot connect to the 
 
 # 10. Conclusions 
 
-* With minimal modifications we were able to setup nodes and synchronize with Alfajores and with Baklava:
+* We hope you have learned a little bit more about the new L2 infrastructure of CELO based on Ethereum, op-stack, eigenda-proxy and unique CELO's modifications. 
+* With minimal modifications, thanks to God and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo), we were able to test nodes and synchronize with Alfajores and with Baklava:
   * Without docker
   * On OpenBSD/adJ 7.6
   * With less than 5GB of RAM
-  * Low usage of processor
-  * Less than 50GB (mostly in directory `geth` that should correspond to the history of states of the L2).
+  * With low usage of processor
+  * With less than 50GB (mostly in directory `geth` that should correspond to the history of states of the L2).
 * In the process we made some contributions:
-  * Modify slightly the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch.
   * Port the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
+  * Modify slightly the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch to run without docker.
   * Propose 2 small pull requests for `celo-l2-node-docker` that got merged:
     * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
     * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* Personally, what motivated me was to test a Celo node on my OpenBSD/adJ 7.6 operating system, where Docker does not work. Thanks to God and the help of the Celo blockchain developers on [Discord](https://discord.gg/celo), I've made progress and learned more about Ethereum, op-stack, eigenda-proxy and CELO.
+* We found some problems with the regression tests of `op-geth` on OpenBSD/adJ that go back to the `go-ethereum` repository and we plan to help in solving them.
 
