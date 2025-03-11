@@ -314,20 +314,20 @@ One test couldn't run because it requires docker:
 panic: failed to start MinIO container: create container: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 ```
 
-# 10. Conclusions 
+#10. Conclusions
 
-* We hope you have learned a little bit more about the new L2 infrastructure of CELO based on Ethereum, op-stack, eigenda-proxy and unique CELO's modifications. 
-* With minimal modifications, thanks to God and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo), we were able to test nodes and synchronize with Alfajores and with Baklava:
-  * Without docker
+* We hope that, like us, you've learned a little more about CELO's new Ethereum-based L2 infrastructure, op-stack, eigenda-proxy, and CELO's unique modifications.
+* Thankfully, with minimal modifications and the help of some Celo blockchain developers on [Discord](https://discord.gg/celo) (particularly karlb and palango), we were able to test nodes and sync with the Alfajores and Baklava L2s:
+  * Without Docker
   * On OpenBSD/adJ 7.6
   * With less than 5GB of RAM
-  * With low usage of processor
-  * With less than 50GB (mostly in directory `geth` that should correspond to the history of states of the L2).
-* In the process we made some contributions:
-  * Port the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
-  * Modify slightly the <https://github.com/celo-org/celo-l2-node-docker-compose> repo in my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch to run without docker.
-  * Propose 2 small pull requests for `celo-l2-node-docker` that got merged:
+  * With low CPU usage
+  * With less than 50GB (mostly in the `geth` directory, which should correspond to the L2 state history).
+* In the process, we made some contributions:
+  * We ported the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) )
+  * We slightly modified the <https://github.com/celo-org/celo-l2-node-docker-compose> repository on my [oustide-docker](https://github.com/vtamara/celo-l2-node-docker-compose/tree/outside-docker) branch to run without Docker.
+  * We proposed 2 small pull requests for `celo-l2-node-docker` that have been merged:
     * https://github.com/celo-org/celo-l2-node-docker-compose/pull/24
     * https://github.com/celo-org/celo-l2-node-docker-compose/pull/33
-* We found some problems with the regression tests of `op-geth` on OpenBSD/adJ that go back to the `go-ethereum` repository and we plan to help in solving them.
+* We found some issues with `op-geth` regression testing on OpenBSD/adJ that go back to the `go-ethereum` repository and plan to help resolve them.
 
