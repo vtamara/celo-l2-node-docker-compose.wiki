@@ -38,7 +38,7 @@ The modifications of `op-node` consist of changes to 220 source files that inclu
 
 # 3. Our modification to the `celo-l2-node-docker-composer` repository
 
-Of the 8 Docker components in the original `celo-l2-node-docker-compose` repository, we simply "undockerized" 3 in our branch:
+Of the 8 Docker components in the original `celo-l2-node-docker-compose` repository, we "undockerized" 3 in our branch:
 
 | Docker component | Undockerized | Why |
 |---|---|---|
