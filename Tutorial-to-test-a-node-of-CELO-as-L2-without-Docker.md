@@ -53,6 +53,10 @@ Of the 8 Docker components in the original `celo-l2-node-docker-compose` reposit
 
 We slightly modified the existing scripts from <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic main directory, binaries locations and host names and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 
+In order to compile `op-node` in our platform we also ported the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) ).
+
+We proposed 2 small pull requests (see [24](https://github.com/celo-org/celo-l2-node-docker-compose/pull/24) and [33](https://github.com/celo-org/celo-l2-node-docker-compose/pull/33)) for `celo-l2-node-docker` to make it more portable and that have been merged.
+
 
 # 4. Requirements and initial setup
 
