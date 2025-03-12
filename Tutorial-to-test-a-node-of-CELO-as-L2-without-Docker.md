@@ -236,7 +236,7 @@ INFO [03-10|12:07:23.016] Syncing: state download in progress      synced=85.02%
 INFO [03-10|12:07:24.668] Syncing beacon headers                   downloaded=40,775,977 left=2,090,097  eta=3m9.168s
 ```
 
-And then when it syncs fully, new messages with a common hash will be produced, first by `op-node`:
+And then when it syncs fully, requiring more than 4 hours, new messages with a common hash will be produced, first by `op-node`:
 
 ```
 INFO [03-10|11:42:50.894] Received signed execution payload from p2p id=8c2226..b8d887:40665562 peer=16Uiu2HAmQEdyLRSAVZDr5SqbJ1RnKmNDhtQJcEKmemrVxe4FxKwR txs=1
