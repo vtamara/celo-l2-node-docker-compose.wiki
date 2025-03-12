@@ -112,7 +112,7 @@ This script will do the following:
 3. Prepare the environment variable stream using the `config/alfajores/op-geth.env` and `.env` files
 4. Run `scripts/start-op-geth.sh` with `env` to pass the environment variable stream
 
-After this, if you used the default $CELO_PATH as `./` your `celo-l2-node-docker-compose` directory will have several new directories and files, including:
+After this, if you used the default `$CELO_PATH` as `./` your `celo-l2-node-docker-compose` directory will have several new directories and files, including:
 
 ```
 $CELO_PATH
@@ -156,7 +156,7 @@ Run the script
 ./scripts/prepare-and-run-op-node.sh
 ```
 
-After that $CELO_PATH will have new directories including:
+After that `$CELO_PATH` will have new directories including:
 
 ```
 $CELO_PATH
