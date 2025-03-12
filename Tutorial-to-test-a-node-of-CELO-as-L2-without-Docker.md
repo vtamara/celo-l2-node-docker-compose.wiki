@@ -51,7 +51,7 @@ Of the 8 Docker components in the original `celo-l2-node-docker-compose` reposit
 | influxdb | No | Metrics only, not needed for testing |
 | historical-rpc-node | No | Not needed for new nodes or testing |
 
-We slightly modified the existing scripts from <https://github.com/celo-org/celo-l2-node-docker-compose> to have more generic main directory, binaries locations and host names and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
+We slightly modified some existing scripts of the [scripts directory](https://github.com/celo-org/celo-l2-node-docker-compose) to have more generic main directory, binaries locations and host names and added 3 scripts to emulate the corresponding sections of `docker-compose.yml`: `scripts/prepare-and-run-op-geth.sh`, `scripts/prepare-and-run-op-node.sh`, `scripts/prepare-and-run-eigenda-proxy.sh`
 
 In order to compile `op-node` in our platform we also ported the `just` tool to adJ/OpenBSD (see [PR 2497](https://github.com/casey/just/pull/2497) and [PR 2659](https://github.com/casey/just/pull/2659) ).
 
