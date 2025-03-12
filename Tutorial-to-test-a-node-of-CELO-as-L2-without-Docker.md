@@ -72,10 +72,10 @@ And for software:
 
 The following screenshots show two platforms we used for testing:
 
-1. Ubuntu 20.04.6 on a Github CodeSpace with 2 terminals
+1. Ubuntu 20.04.6 on a Github CodeSpace with 2 terminals (although the reduced disk space doesn't allow a full synchronization in a codespace)
 ![image](https://github.com/user-attachments/assets/d9ba501c-adac-4fd2-9e0a-d69ae69b57b8)
 
-2. OpenBSD/adJ 7.6 with `tmux`
+2. Our main platform, OpenBSD/adJ 7.6 with `tmux`
 ![image](https://github.com/user-attachments/assets/c777ba12-7ed7-448c-8588-5273f002326b)
 
 Clone the `outside-docker` branch from this repository:
