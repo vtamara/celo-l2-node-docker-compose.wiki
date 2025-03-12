@@ -185,7 +185,7 @@ Run the script
 ./scripts/prepare-and-run-eigenda-proxy.sh
 ```
 
-After $CELO_PATH will have new directories and files:
+After `$CELO_PATH` will have new directories and files:
 
 ```
 $CELO_PATH
