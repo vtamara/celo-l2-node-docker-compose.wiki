@@ -30,6 +30,7 @@ The CELO blockchain as L2 uses EigenDA Proxy and uses a modified `op-geth` and a
 The modifications of `op-geth` consist of changes in 122 source files allowing:
 * Token duality of CELO as native token and as ERC-20 Token
 * Alternative fee currencies that are implemented specially in go with several modifications along the sources and also a small part as smartcontracts.
+
 The modifications of `op-node` consist of changes to 220 source files that include:
 * Migration of old data of L1 to L2
 * Usage of alternative fee currencies
